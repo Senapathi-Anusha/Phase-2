@@ -39,6 +39,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       "status": "In Progress",
       "date": "25th June",
       "statusColor": Colors.blue,
+      "fontFamily": 'dm Sans',
       "logo":
       "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
     },
@@ -112,7 +113,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
           Icon(Icons.notifications_none, color: Colors.black),
           SizedBox(width: 12),
           CircleAvatar(
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
             radius: 16,
           ),
           SizedBox(width: 12),
@@ -121,7 +122,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
           controller: _tabController,
           labelColor: Colors.orange,
           unselectedLabelColor: Colors.grey,
-          indicatorColor: Colors.orange,
+          indicatorColor: Colors.deepOrange,
           tabs: const [
             Tab(text: 'Save'),
             Tab(text: 'Applied'),
@@ -139,15 +140,30 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.orange,
+        selectedItemColor: Colors.deepOrange,
         unselectedItemColor: Colors.deepOrange,
         onTap: _onNavItemTap,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.assignment_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 7.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 9.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );

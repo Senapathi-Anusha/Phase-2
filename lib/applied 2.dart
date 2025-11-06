@@ -144,12 +144,27 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
         selectedItemColor: Colors.orange,
         unselectedItemColor: Colors.grey,
         onTap: _onNavItemTap,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.assignment_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );

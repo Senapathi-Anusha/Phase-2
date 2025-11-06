@@ -1,146 +1,188 @@
 import 'package:flutter/material.dart';
 
-
 void main() {
-  runApp(const CompanyProfileApp());
+  runApp(AboutCompanyPage());
 }
 
-class CompanyProfileApp extends StatelessWidget {
-  const CompanyProfileApp({super.key});
-
+class AboutCompanyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Company Profile',
-      theme: ThemeData(
-        primarySwatch: Colors.orange,
-        scaffoldBackgroundColor: Colors.white,
-      ),
-      home: const CompanyProfilePage(),
+      home: AboutCompanyScreen(),
     );
   }
 }
 
-class CompanyProfilePage extends StatelessWidget {
-  const CompanyProfilePage({super.key});
-
-
-
-  // Function to handle apply button
-  void _applyNow(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Apply action triggered!")),
-    );
-  }
-
+class AboutCompanyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
-      appBar: AppBar(
-        backgroundColor: Colors.brown[800],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        actions: const [
-          Icon(Icons.notifications_none, color: Colors.white),
-          const Padding(
-            padding: EdgeInsets.only(right: 12.0),
-            child: CircleAvatar(
-              backgroundImage: AssetImage("assets/images/profile.jpg"),
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          // Top Section (Brown Header)
+          Container(
+            height: 200,
+            decoration: BoxDecoration(
+              color: Colors.brown[900],
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(30),
+                bottomRight: Radius.circular(30),
+              ),
+            ),
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(Icons.arrow_back, color: Colors.white),
+                    Text(
+                      ' ',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    Row(
+                      children: [
+                        Icon(Icons.notifications_none, color: Colors.white),
+                        SizedBox(width: 10),
+                        CircleAvatar(
+                          radius: 16,
+                          backgroundImage: AssetImage('assets/images/profile.png'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "About Company",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              "Lorem Ipsum is simply dummy text of the printing and typesetting industry. "
-                  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, "
-                  "when an unknown printer took a galley of type and scrambled it to make a type specimen book.\n\n"
-                  "It is a long established fact that a reader will be distracted by the readable content "
-                  "of a page when looking at its layout.",
-              style: TextStyle(height: 1.5),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              "Website",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            GestureDetector(
-              child: const Text(
-                "https://www.google.com",
-                style: TextStyle(color: Colors.orange),
+
+          // Bottom White Section with Info
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                transform: Matrix4.translationValues(0, -20, 0),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    Text(
+                      'About Company',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.black87,
+                        height: 1.5,
+                      ),
+                    ),
+                    SizedBox(height: 20),
+
+                    // Website
+                    Text('Website',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text(
+                      'https://www.google.com',
+                      style: TextStyle(color: Colors.orange),
+                    ),
+                    SizedBox(height: 20),
+
+                    // Industry
+                    Text('Industry',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text('IT Service & Consulting'),
+                    SizedBox(height: 20),
+
+                    // Employee Size
+                    Text('Employee size',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text('132,121 Employees'),
+                    SizedBox(height: 20),
+
+                    // Head Office
+                    Text('Head office',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text('Mountain View, California, Amerika Serikat'),
+                    SizedBox(height: 20),
+
+                    // Type
+                    Text('Type', style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text('Multinational company'),
+                    SizedBox(height: 20),
+
+                    // Since
+                    Text('Since', style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text('1998'),
+                    SizedBox(height: 20),
+
+                    // Specialization
+                    Text('Specialization',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 5),
+                    Text(
+                        'Search technology, Web computing, Software and Online advertising'),
+                    SizedBox(height: 40),
+
+                    // Apply Now Button
+                    Center(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.deepOrange,
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 100, vertical: 21),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("Application Submitted!"),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          'APPLY NOW',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 15),
-            const InfoItem(title: "Industry", value: "IT Service & Consulting"),
-            const InfoItem(title: "Employee size", value: "132,121 Employees"),
-            const InfoItem(
-                title: "Head office",
-                value: "Mountain View, California, Amerika Serikat"),
-            const InfoItem(title: "Type", value: "Multinational company"),
-            const InfoItem(title: "Since", value: "1998"),
-            const InfoItem(
-                title: "Specialization",
-                value:
-                "Search technology, Web computing, Software and Online advertising"),
-            const SizedBox(height: 30),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: () => _applyNow(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                ),
-                child: const Text(
-                  "APPLY NOW",
-                  style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class InfoItem extends StatelessWidget {
-  final String title;
-  final String value;
-
-  const InfoItem({super.key, required this.title, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-          const SizedBox(height: 3),
-          Text(value,
-              style: const TextStyle(
-                  fontSize: 14, color: Colors.black87, height: 1.3)),
+          ),
         ],
       ),
     );

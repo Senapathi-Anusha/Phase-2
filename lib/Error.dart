@@ -1,235 +1,264 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(PaymentApp());
+void main() {
+  runApp(const PaymentApp());
+}
 
 class PaymentApp extends StatelessWidget {
+  const PaymentApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: PaymentPage(),
       debugShowCheckedModeBanner: false,
+      home: const PaymentPage(),
     );
   }
 }
 
 class PaymentPage extends StatefulWidget {
+  const PaymentPage({super.key});
+
   @override
-  _PaymentPageState createState() => _PaymentPageState();
+  State<PaymentPage> createState() => _PaymentPageState();
 }
 
 class _PaymentPageState extends State<PaymentPage> {
-  final _formKey = GlobalKey<FormState>();
-  String name = '';
-  String email = '';
-  String cardNumber = '';
-  String expiryDate = '';
-  String cvv = '';
-  bool agreed = false;
-  String cardError = '';
+  final TextEditingController _nameController =
+  TextEditingController(text: "Alex Meier");
+  final TextEditingController _emailController =
+  TextEditingController(text: "alex@gmail.com");
+  final TextEditingController _cardController =
+  TextEditingController(text: "1234 1234 1234 1234");
+  final TextEditingController _expiryController = TextEditingController();
+  final TextEditingController _cvvController = TextEditingController();
 
-  void onContinue() {
-    if (_formKey.currentState!.validate()) {
-      // Handle payment submission
-      showDialog(
-        context: context,
-        builder: (_) => AlertDialog(
-          content: Text("Payment processed!"),
-        ),
-      );
-    }
-  }
-
-  void onCancel() {
-    // Reset all fields
-    setState(() {
-      name = '';
-      email = '';
-      cardNumber = '';
-      expiryDate = '';
-      cvv = '';
-      agreed = false;
-      cardError = '';
-    });
-    _formKey.currentState?.reset();
-  }
-
-  String? validateCard(String? value) {
-    if (value == null || value.isEmpty || value.replaceAll(' ', '').length != 16) {
-      setState(() {
-        cardError = "Card number is invalid";
-      });
-      return '';
-    }
-    setState(() {
-      cardError = '';
-    });
-    return null;
-  }
+  bool _isChecked = false;
+  bool _isInvalidCard = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(24.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: const Text("Payment",
+            style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 20)),
+        centerTitle: false,
+        actions: const [
+          Icon(Icons.notifications, color: Colors.black),
+          SizedBox(width: 10),
+          CircleAvatar(
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
+            radius: 18,
+          ),
+          SizedBox(width: 16),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            buildLabel("Name"),
+            buildInput(_nameController, hint: "Alex Meier"),
+            const SizedBox(height: 16),
+            buildLabel("Email"),
+            buildInput(_emailController, hint: "alex@gmail.com"),
+            const SizedBox(height: 16),
+            buildLabel("Card Number"),
+            TextField(
+              controller: _cardController,
+              decoration: InputDecoration(
+                hintText: "1234 1234 1234 1234",
+                hintStyle: const TextStyle(color: Colors.grey),
+                contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide:
+                  BorderSide(color: _isInvalidCard ? Colors.red : Colors.orange),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide:
+                  BorderSide(color: _isInvalidCard ? Colors.red : Colors.orange),
+                ),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  _isInvalidCard = value.length != 19;
+                });
+              },
+            ),
+            if (_isInvalidCard)
+              const Padding(
+                padding: EdgeInsets.only(top: 4, left: 8),
+                child: Text("Card number is invalid",
+                    style: TextStyle(color: Colors.red, fontSize: 12)),
+              ),
+            const SizedBox(height: 20),
+
+            // Expiry and CVV
+            Row(
               children: [
-                Row(
-                  children: [
-                    Expanded(child: Container()),
-                    Icon(Icons.notifications_none),
-                    SizedBox(width: 10),
-                    CircleAvatar(
-                      backgroundImage: AssetImage('assets/profile.jpg'), // Replace with user profile pic
-                    ),
-                  ],
-                ),
-                SizedBox(height: 20),
-                Text('Payment', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                SizedBox(height: 30),
-                Text('Name', style: TextStyle(fontWeight: FontWeight.bold)),
-                TextFormField(
-                  initialValue: name,
-                  decoration: InputDecoration(
-                    hintText: 'Alex Meier',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildLabel("Expire Date"),
+                      buildInput(_expiryController, hint: "MM/YY"),
+                    ],
                   ),
-                  onChanged: (val) => name = val,
                 ),
-                SizedBox(height: 16),
-                Text('Email', style: TextStyle(fontWeight: FontWeight.bold)),
-                TextFormField(
-                  initialValue: email,
-                  decoration: InputDecoration(
-                    hintText: 'alex@gmail.com',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildLabel("CVV"),
+                      buildInput(_cvvController, hint: "CVV"),
+                    ],
                   ),
-                  onChanged: (val) => email = val,
-                ),
-                SizedBox(height: 16),
-                Text('Card Number', style: TextStyle(fontWeight: FontWeight.bold)),
-                TextFormField(
-                  initialValue: cardNumber,
-                  decoration: InputDecoration(
-                    hintText: '1234 1234 1234 1234',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                    errorText: cardError.isNotEmpty ? cardError : null,
-                  ),
-                  keyboardType: TextInputType.number,
-                  onChanged: (val) => cardNumber = val,
-                  validator: validateCard,
-                ),
-                SizedBox(height: 5),
-                (cardError.isNotEmpty)
-                    ? Text(cardError, style: TextStyle(color: Colors.red, fontSize: 12))
-                    : Container(),
-                SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Expire Date', style: TextStyle(fontWeight: FontWeight.bold)),
-                          TextFormField(
-                            initialValue: expiryDate,
-                            decoration: InputDecoration(
-                              hintText: 'MM/YY',
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                            ),
-                            keyboardType: TextInputType.number,
-                            onChanged: (val) => expiryDate = val,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('CVV', style: TextStyle(fontWeight: FontWeight.bold)),
-                          TextFormField(
-                            initialValue: cvv,
-                            decoration: InputDecoration(
-                              hintText: 'CVV',
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                            ),
-                            keyboardType: TextInputType.number,
-                            onChanged: (val) => cvv = val,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 24),
-                Row(
-                  children: [
-                    Checkbox(
-                      value: agreed,
-                      onChanged: (val) => setState(() => agreed = val!),
-                      activeColor: Colors.orange,
-                    ),
-                    SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'By clicking this, I agree to terms and conditions',
-                        style: TextStyle(fontSize: 14),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(Colors.orange),
-                          shape: MaterialStateProperty.all(RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6),
-                          )),
-                        ),
-                        onPressed: agreed ? onContinue : null,
-                        child: Text('CONTINUE'),
-                      ),
-                    ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: OutlinedButton(
-                        style: ButtonStyle(
-                          side: MaterialStateProperty.all(BorderSide(color: Colors.orange)),
-                          shape: MaterialStateProperty.all(RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6),
-                          )),
-                        ),
-                        onPressed: onCancel,
-                        child: Text('CANCEL', style: TextStyle(color: Colors.orange)),
-                      ),
-                    ),
-                  ],
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: BottomAppBar(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            IconButton(icon: Icon(Icons.home), onPressed: () {}),
-            IconButton(icon: Icon(Icons.search), onPressed: () {}),
-            IconButton(icon: Icon(Icons.assignment), onPressed: () {}),
-            IconButton(icon: Icon(Icons.add_circle_outline), onPressed: () {}),
-            IconButton(icon: Icon(Icons.menu), onPressed: () {}),
+            const SizedBox(height: 28),
+
+            // Buttons
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepOrange,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6)),
+                      padding: const EdgeInsets.symmetric(vertical: 22),
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Continue Clicked")),
+                      );
+                    },
+                    child: const Text("CONTINUE",
+                        style: TextStyle(color: Colors.white, fontSize: 14)),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.deepOrange,
+                      side: const BorderSide(color: Colors.deepOrange),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      padding: const EdgeInsets.symmetric(vertical: 22),
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Cancel Clicked")),
+                      );
+                    },
+                    child: const Text("CANCEL",
+                        style:
+                        TextStyle(color: Colors.deepOrange, fontSize: 14)),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Checkbox
+            Row(
+              children: [
+                Checkbox(
+                  activeColor: Colors.deepOrange,
+                  value: _isChecked,
+                  onChanged: (value) {
+                    setState(() => _isChecked = value!);
+                  },
+                ),
+                const Expanded(
+                  child: Text(
+                    "By clicking this, I agree to terms and conditions",
+                    style: TextStyle(fontSize: 13),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
+      ),
+
+      // Bottom Navigation Bar
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.deepOrange,
+        unselectedItemColor: Colors.deepOrange,
+        currentIndex: 2,
+        onTap: (index) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Clicked on tab $index")),
+          );
+        },
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
+        ],
       ),
     );
   }
 }
+
+  Widget buildLabel(String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Text(
+      text,
+      style: const TextStyle(
+          fontWeight: FontWeight.bold, color: Colors.black, fontSize: 13),
+    ),
+  );
+
+  Widget buildInput(TextEditingController controller, {required String hint}) {
+    return TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: Colors.grey),
+        contentPadding:
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.orange),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.orange),
+        ),
+      ),
+    );
+  }
+

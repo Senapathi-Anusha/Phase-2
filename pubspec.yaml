@@ -85,6 +85,28 @@ flutter:
       - assets/images/Ellipse 4.jpg
       - assets/images/Ellipse 5.jpg
       - assets/images/Ellipse 6.jpg
+      - assets/images/Menu 1.png
+      - assets/images/Menu 2.png
+      - assets/images/Menu 3.png
+      - assets/images/Menu 4.png
+      - assets/images/Menu 5.png
+      - assets/images/CC.png
+      - assets/images/Menu 6.png
+      - assets/images/Menu 7.png
+      - assets/images/xt.png
+      - assets/images/Menu 8.png
+      - assets/images/Menu 9.png
+      - assets/images/Menu 10.png
+      - assets/images/Rectangle.png
+      - assets/images/Relaxed .jpg
+      - assets/images/Menu 11.png
+      - assets/images/Menu 12.png
+      - assets/images/Menu 13.png
+      - assets/images/Menu 14.png
+      - assets/images/Menu 15.png
+      - assets/images/Menu 16.png
+      - assets/images/Maps.jpg
+      - assets/images/P Logo.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -99,9 +121,10 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: main
+    - family: DMSans
       fonts:
-        - asset: assets/fonts/blue.otf
+
+        - asset: assets/fonts/DMSans ExtraBold.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

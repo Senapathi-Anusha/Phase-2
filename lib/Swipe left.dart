@@ -220,7 +220,7 @@ class JobCardPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             IconButton(
-              icon: const Icon(Icons.home, color: Colors.orange),
+              icon:Image.asset("assets/images/Menu 6.png", height: 75),
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Home Clicked")),
@@ -228,19 +228,19 @@ class JobCardPage extends StatelessWidget {
               },
             ),
             IconButton(
-              icon: const Icon(Icons.search, color: Colors.deepOrange),
+              icon: Image.asset("assets/images/Menu 2.png", height: 75),
               onPressed: () {},
             ),
             IconButton(
-              icon: const Icon(Icons.description_outlined, color: Colors.deepOrange),
+              icon: Image.asset("assets/images/Menu 7.png", height: 75),
               onPressed: () {},
             ),
             IconButton(
-              icon: const Icon(Icons.add_circle_outline, color: Colors.deepOrange),
+              icon: Image.asset("assets/images/Menu 4.png", height: 75),
               onPressed: () {},
             ),
             IconButton(
-              icon: const Icon(Icons.person_outline, color: Colors.deepOrange),
+              icon: Image.asset("assets/images/Menu 5.png", height: 75),
               onPressed: () {},
             ),
           ],

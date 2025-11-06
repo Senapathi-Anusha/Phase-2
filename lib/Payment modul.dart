@@ -47,11 +47,11 @@ class _PaymentPageState extends State<PaymentPage> {
         ),
         centerTitle: false,
         actions: const [
-          Icon(Icons.notifications_none, color: Colors.black),
+          Icon(Icons.notifications, color: Colors.black),
           SizedBox(width: 8),
           CircleAvatar(
             radius: 16,
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
           ),
           SizedBox(width: 10),
         ],
@@ -119,8 +119,8 @@ class _PaymentPageState extends State<PaymentPage> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.orange,
-                      side: const BorderSide(color: Colors.orange, width: 1.5),
+                      foregroundColor: Colors.deepOrange,
+                      side: const BorderSide(color: Colors.deepOrange, width: 1.5),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -145,21 +145,25 @@ class _PaymentPageState extends State<PaymentPage> {
 
             // Checkbox
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Checkbox(
-                  activeColor: Colors.orange,
-                  value: agreeTerms,
-                  onChanged: (val) {
-                    setState(() {
-                      agreeTerms = val!;
-                    });
-                  },
+                Center(
+                  child: Checkbox(
+                    activeColor: Colors.deepOrange,
+                    value: agreeTerms,
+                    onChanged: (val) {
+                      setState(() {
+                        agreeTerms = val!;
+                      });
+                    },
+                  ),
                 ),
                 const Expanded(
-                  child: Text(
-                    "By clicking this, I agree to terms and conditions",
-                    style: TextStyle(fontSize: 13, color: Colors.black87),
+                  child: Center(
+                    child: Text(
+                      "By clicking this, I agree to terms and conditions",
+                      style: TextStyle(fontSize: 13, color: Colors.black87),
+                    ),
                   ),
                 ),
               ],
@@ -172,7 +176,7 @@ class _PaymentPageState extends State<PaymentPage> {
       // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.orange,
+        selectedItemColor: Colors.deepOrange,
         unselectedItemColor: Colors.grey,
         currentIndex: 2, // payment/newsletter tab active
         onTap: (index) {
@@ -199,16 +203,32 @@ class _PaymentPageState extends State<PaymentPage> {
               break;
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.article_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );
   }
+}
 
   // Reusable input field
   Widget buildTextField(
@@ -236,4 +256,4 @@ class _PaymentPageState extends State<PaymentPage> {
       ),
     );
   }
-}
+

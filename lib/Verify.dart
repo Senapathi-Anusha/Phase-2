@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:myappnew/Splash%201.dart';
 
 void main() {
   runApp(const VerifyApp());
@@ -155,13 +156,18 @@ class _VerifyScreenState extends State<VerifyScreen> {
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: _onVerify,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.deepOrange,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
                 ),
+                onPressed: (){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const RegisterPage())
+                  );
+                },
                 child: const Text(
                   'Verify Account',
                   style: TextStyle(fontSize: 16, color: Colors.white),

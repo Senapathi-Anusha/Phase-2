@@ -9,10 +9,10 @@ class NewsletterApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       title: 'Newsletter Page',
       debugShowCheckedModeBanner: false,
-      home: const NewsletterPage(),
+      home: NewsletterPage(),
     );
   }
 }
@@ -34,7 +34,11 @@ class NewsletterPage extends StatelessWidget {
         ),
         title: const Text(
           "Newsletter",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.black,
+            fontFamily: 'dm Sans',
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
           IconButton(
@@ -46,8 +50,7 @@ class NewsletterPage extends StatelessWidget {
             },
           ),
           const CircleAvatar(
-            backgroundImage: NetworkImage(
-                'https://i.pravatar.cc/300'), // user avatar placeholder
+            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
             radius: 16,
           ),
           const SizedBox(width: 10),
@@ -149,49 +152,62 @@ class NewsletterPage extends StatelessWidget {
         ),
       ),
 
-      // Bottom Navigation Bar
+      // ✅ Bottom Navigation Bar with Images
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.grey,
-        currentIndex: 2, // newsletter icon active
+        currentIndex: 2, // Newsletter tab active
         onTap: (index) {
           switch (index) {
             case 0:
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Home Clicked')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Home Clicked')));
               break;
             case 1:
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Jobs Clicked')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Jobs Clicked')));
               break;
             case 2:
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Newsletter Clicked')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Newsletter Clicked')));
               break;
             case 3:
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Add Clicked')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Add Clicked')));
               break;
             case 4:
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Profile Clicked')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Profile Clicked')));
               break;
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.work_outline), label: ''),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.article_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );
   }
 
-  Widget newsletterCard({
+  // --- Widgets below ---
+  static Widget newsletterCard({
     required String image,
     required String title,
     required String author,
@@ -245,39 +261,35 @@ class NewsletterPage extends StatelessWidget {
     );
   }
 
-  Widget exclusiveJobItem({
+  static Widget exclusiveJobItem({
     required String image,
     required String title,
     required String date,
   }) {
-    return GestureDetector(
-      onTap: () {
-        // handle tap on job item
-        debugPrint("Clicked on $title");
-      },
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(image, height: 60, width: 60, fit: BoxFit.cover),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(image, height: 60, width: 60, fit: BoxFit.cover),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w500, fontSize: 14)),
+                const SizedBox(height: 4),
+                Text(date,
+                    style:
+                    const TextStyle(color: Colors.grey, fontSize: 12)),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w500, fontSize: 14)),
-                  const SizedBox(height: 4),
-                  Text(date, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                ],
-              ),
-            )
-          ],
-        ),
+          )
+        ],
       ),
     );
   }

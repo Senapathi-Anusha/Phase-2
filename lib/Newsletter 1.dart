@@ -35,11 +35,11 @@ class NewsletterDetailPage extends StatelessWidget {
         ),
         title: const Text(
           "Newsletter",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontFamily:'dm Sans.ttf',fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_none, color: Colors.black),
+            icon: const Icon(Icons.notifications, color: Colors.black),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Notification Clicked')),
@@ -47,7 +47,7 @@ class NewsletterDetailPage extends StatelessWidget {
             },
           ),
           const CircleAvatar(
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
             radius: 16,
           ),
           const SizedBox(width: 10),
@@ -80,7 +80,7 @@ class NewsletterDetailPage extends StatelessWidget {
 
             const Text(
               "Newsletter Preview",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: TextStyle(fontFamily:'dm Sans.ttf',fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 10),
 
@@ -104,6 +104,7 @@ class NewsletterDetailPage extends StatelessWidget {
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 14,
+                        fontFamily: 'dmSans.ttf',
                         fontWeight: FontWeight.bold,
                         shadows: [Shadow(blurRadius: 3, color: Colors.black)],
                       ),
@@ -119,13 +120,15 @@ class NewsletterDetailPage extends StatelessWidget {
               children: const [
                 Text(
                   "Nisha Kapoor • 2 hours ago",
-                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                  style: TextStyle(color: Colors.grey, fontFamily:'dm Sans.ttf',fontSize: 12),
                 ),
                 Row(
                   children: [
-                    Icon(Icons.visibility_outlined, size: 14, color: Colors.grey),
+                    Icon(Icons.visibility_outlined, size: 14,
+                        color: Colors.grey),
                     SizedBox(width: 4),
-                    Text("204", style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    Text("204",
+                        style: TextStyle(color: Colors.grey, fontFamily:'dm Sans.ttf',fontSize: 12)),
                   ],
                 ),
               ],
@@ -137,6 +140,7 @@ class NewsletterDetailPage extends StatelessWidget {
               "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
               style: TextStyle(
                   fontWeight: FontWeight.bold,
+                  fontFamily:'dm Sans.ttf',
                   fontSize: 15,
                   height: 1.4,
                   color: Colors.black),
@@ -144,7 +148,7 @@ class NewsletterDetailPage extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
               "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-              style: TextStyle(color: Colors.black87, height: 1.5),
+              style: TextStyle(color: Colors.black87, fontFamily:'dm Sans.ttf',height: 1.5),
             ),
             const SizedBox(height: 10),
             const Text(
@@ -152,13 +156,13 @@ class NewsletterDetailPage extends StatelessWidget {
                   "as opposed to using 'Content here, content here', making it look like readable English. "
                   "Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, "
                   "and a search for 'lorem ipsum' will uncover many web sites still in their infancy.",
-              style: TextStyle(color: Colors.black87, height: 1.5),
+              style: TextStyle(color: Colors.black87,fontFamily:'dm Sans.ttf', height: 1.5),
             ),
             const SizedBox(height: 10),
             const Text(
               "Various versions have evolved over the years, sometimes by accident, "
                   "sometimes on purpose (injected humour and the like).",
-              style: TextStyle(color: Colors.black87, height: 1.5),
+              style: TextStyle(color: Colors.black87, fontFamily:'dm Sans.ttf',height: 1.5),
             ),
             const SizedBox(height: 30),
 
@@ -176,13 +180,14 @@ class NewsletterDetailPage extends StatelessWidget {
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                        content: Text('You have subscribed to the newsletter!')),
+                        content: Text(
+                            'You have subscribed to the newsletter!')),
                   );
                 },
                 child: const Text(
                   "SUBSCRIBE TO NEWSLETTER",
                   style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold),
+                      color: Colors.white, fontFamily:'dm Sans.ttf',fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -196,7 +201,8 @@ class NewsletterDetailPage extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.orange,
         unselectedItemColor: Colors.grey,
-        currentIndex: 2, // newsletter active
+        currentIndex: 2,
+        // newsletter active
         onTap: (index) {
           switch (index) {
             case 0:
@@ -209,7 +215,8 @@ class NewsletterDetailPage extends StatelessWidget {
               break;
             case 2:
               ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Newsletter Clicked')));
+                  .showSnackBar(
+                  const SnackBar(content: Text('Newsletter Clicked')));
               break;
             case 3:
               ScaffoldMessenger.of(context)
@@ -217,17 +224,32 @@ class NewsletterDetailPage extends StatelessWidget {
               break;
             case 4:
               ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Profile Clicked')));
+                  .showSnackBar(
+                  const SnackBar(content: Text('Profile Clicked')));
               break;
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.work_outline), label: ''),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.article_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );

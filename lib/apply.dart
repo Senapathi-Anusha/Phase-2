@@ -52,14 +52,30 @@ class _JobCardScreenState extends State<JobCardScreen> {
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.orange), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search, color: Colors.orange), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.list_alt, color: Colors.orange), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline, color: Colors.orange), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline, color: Colors.orange), label: ''),
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 6.png", height: 74),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 74),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 7.png", height: 74),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 74),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 74),
+            label: '',
+          ),
         ],
       ),
+
       body: SafeArea(
         child: Column(
           children: [
@@ -88,10 +104,10 @@ class _JobCardScreenState extends State<JobCardScreen> {
                       ),
                     ),
                   ),
-                  Icon(Icons.notifications_none),
+                  Icon(Icons.notifications),
                   const CircleAvatar(
                     radius: 16,
-                    backgroundImage: AssetImage('assets/profile.jpg'), // placeholder
+                    backgroundImage: AssetImage("assets/images/profile.jpg"), // placeholder
                   ),
                 ],
               ),

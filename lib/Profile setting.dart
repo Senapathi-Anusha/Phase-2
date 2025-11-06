@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/Notification%20Preference.dart';
+import 'package:myappnew/manage%20subscription.dart';
 
 void main() {
   runApp(const MyApp());
@@ -24,8 +26,11 @@ class ProfileSettingPage extends StatelessWidget {
   const ProfileSettingPage({super.key});
 
   void _manageSubscriptions(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Manage Subscriptions tapped')),
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ManageSubscriptionPage(), // 👈 The page you want to open
+      ),
     );
   }
 
@@ -36,8 +41,11 @@ class ProfileSettingPage extends StatelessWidget {
   }
 
   void _notificationPreferences(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Notification Preferences tapped')),
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const NotificationPreferencePage(), // 👈 The page you want to open
+      ),
     );
   }
 
@@ -105,7 +113,7 @@ class ProfileSettingPage extends StatelessWidget {
                 children: [
                   const CircleAvatar(
                     radius: 28,
-                    backgroundImage: AssetImage("assets/images/profile.png"),
+                    backgroundImage: AssetImage("assets/images/profile.jpg"),
                   ),
                   const SizedBox(width: 12),
                   Column(
@@ -162,12 +170,27 @@ class ProfileSettingPage extends StatelessWidget {
         currentIndex: 4,
         selectedItemColor: Colors.deepOrange,
         unselectedItemColor: Colors.deepOrange,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.list_alt), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 2.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 7.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 4.png", height: 72),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 10.png", height: 72),
+            label: '',
+          ),
         ],
       ),
     );
