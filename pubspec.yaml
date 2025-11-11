@@ -107,6 +107,7 @@ flutter:
       - assets/images/Menu 16.png
       - assets/images/Maps.jpg
       - assets/images/P Logo.png
+      - assets/images/News.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

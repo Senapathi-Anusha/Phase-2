@@ -36,7 +36,6 @@ class NewsletterPage extends StatelessWidget {
           "Newsletter",
           style: TextStyle(
             color: Colors.black,
-            fontFamily: 'dm Sans',
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -50,7 +49,7 @@ class NewsletterPage extends StatelessWidget {
             },
           ),
           const CircleAvatar(
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            backgroundImage: NetworkImage("assets/images/Ellipse 1.jpg"),
             radius: 16,
           ),
           const SizedBox(width: 10),
