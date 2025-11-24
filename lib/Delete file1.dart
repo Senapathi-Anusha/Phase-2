@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Delete Account',
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.orange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -135,7 +136,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: Colors.deepOrange,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),

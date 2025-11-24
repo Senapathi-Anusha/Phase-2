@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:myappnew/Explore.dart';
+import 'package:myappnew/Newsletter%201.dart';
+import 'package:myappnew/Payment%20modul.dart';
+import 'package:myappnew/Profile%20setting.dart';
+import 'package:myappnew/Recject.dart';
+import 'package:myappnew/Save.dart';
+import 'package:myappnew/apply.dart';
 void main() {
   runApp(const NewsletterApp());
 }
@@ -9,10 +15,14 @@ class NewsletterApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Newsletter Page',
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+        primarySwatch: Colors.deepOrange,
+      ),
       debugShowCheckedModeBanner: false,
-      home: NewsletterPage(),
+      home: const NewsletterPage(),
     );
   }
 }
@@ -34,14 +44,11 @@ class NewsletterPage extends StatelessWidget {
         ),
         title: const Text(
           "Newsletter",
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_none, color: Colors.black),
+            icon: const Icon(Icons.notifications, color: Colors.black),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Notification Clicked')),
@@ -49,7 +56,8 @@ class NewsletterPage extends StatelessWidget {
             },
           ),
           const CircleAvatar(
-            backgroundImage: NetworkImage("assets/images/Ellipse 1.jpg"),
+            backgroundImage: NetworkImage(
+            "assets/images/profile.jpg"), // user avatar placeholder
             radius: 16,
           ),
           const SizedBox(width: 10),
@@ -66,24 +74,35 @@ class NewsletterPage extends StatelessWidget {
                 hintText: 'Search',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: Color(0xFFFFF3E0),
                 contentPadding: const EdgeInsets.all(10),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.orange),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: Color(0xFFFFF3E0)),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.orange),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: Color(0xFFFFF3E0)),
                 ),
               ),
             ),
             const SizedBox(height: 20),
 
             // Newsletter Preview
-            const Text(
-              "Newsletter Preview",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => NewsletterDetailPage()),
+                );
+              },
+              child: const Text(
+                "Newsletter Preview",
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                ),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -131,19 +150,19 @@ class NewsletterPage extends StatelessWidget {
 
             exclusiveJobItem(
               image:
-              'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg',
+              "assets/images/Rectangle 1.png",
               title: '3 Ways to Crack Your First Technical Interview',
               date: 'Aug 6, 2025',
             ),
             exclusiveJobItem(
               image:
-              'https://images.pexels.com/photos/5668859/pexels-photo-5668859.jpeg',
+              "assets/images/Rectangle 2.png",
               title: 'Work from Anywhere – Companies Hiring Globally',
               date: 'Aug 15, 2025',
             ),
             exclusiveJobItem(
               image:
-              'https://images.pexels.com/photos/4066041/pexels-photo-4066041.jpeg',
+              "assets/images/Rectangle 3.png",
               title: 'Salary Trends 2025: What to Expect Across Roles',
               date: 'Aug 20, 2025',
             ),
@@ -151,62 +170,71 @@ class NewsletterPage extends StatelessWidget {
         ),
       ),
 
-      // ✅ Bottom Navigation Bar with Images
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: 2, // Newsletter tab active
-        onTap: (index) {
-          switch (index) {
-            case 0:
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Home Clicked')));
-              break;
-            case 1:
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Jobs Clicked')));
-              break;
-            case 2:
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Newsletter Clicked')));
-              break;
-            case 3:
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Add Clicked')));
-              break;
-            case 4:
-              ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Profile Clicked')));
-              break;
-          }
-        },
-        items: [
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 1.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 2.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 3.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 4.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 5.png", height: 72),
-            label: '',
-          ),
-        ],
-      ),
+        // Bottom Navigation Bar
+    bottomNavigationBar: BottomNavigationBar(
+    type: BottomNavigationBarType.fixed,
+    currentIndex: 2, // Newsletter tab active
+    onTap: (index) {
+      switch (index) {
+        case 0:
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Home Clicked')));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => JobCardPage()));
+          break;
+        case 1:
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Jobs Clicked')));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => JobFinderApp()));
+          break;
+        case 2:
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Newsletter Clicked')));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => PaymentPage()));
+          break;
+        case 3:
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Add Clicked')));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => SavedJobsPage()));
+          break;
+        case 4:
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Profile Clicked')));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => ProfileSettingPage()));
+          break;
+      }
+    },
+    items: [
+    BottomNavigationBarItem(
+    icon: Image.asset("assets/images/Menu 1.png", height: 72),
+    label: '',
+    ),
+    BottomNavigationBarItem(
+    icon: Image.asset("assets/images/Menu 2.png", height: 72),
+    label: '',
+    ),
+    BottomNavigationBarItem(
+    icon: Image.asset("assets/images/Menu 3.png", height: 72),
+    label: '',
+    ),
+    BottomNavigationBarItem(
+    icon: Image.asset("assets/images/Menu 4.png", height: 72),
+    label: '',
+    ),
+    BottomNavigationBarItem(
+    icon: Image.asset("assets/images/Menu 5.png", height: 72),
+    label: '',
+    ),
+    ],
+    ),
     );
-  }
+    }
 
-  // --- Widgets below ---
-  static Widget newsletterCard({
+  Widget newsletterCard({
     required String image,
     required String title,
     required String author,
@@ -260,36 +288,48 @@ class NewsletterPage extends StatelessWidget {
     );
   }
 
-  static Widget exclusiveJobItem({
+  Widget exclusiveJobItem({
     required String image,
     required String title,
     required String date,
   }) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.network(image, height: 60, width: 60, fit: BoxFit.cover),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w500, fontSize: 14)),
-                const SizedBox(height: 4),
-                Text(date,
-                    style:
-                    const TextStyle(color: Colors.grey, fontSize: 12)),
-              ],
+    return GestureDetector(
+      onTap: () {
+        // handle tap on job item
+        debugPrint("Clicked on $title");
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(image, height: 60, width: 60, fit: BoxFit.cover),
             ),
-          )
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w500, fontSize: 14)),
+                  const SizedBox(height: 4),
+                  Text(date, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
 }
+
+
+
+
+
+
+
+

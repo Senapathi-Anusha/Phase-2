@@ -35,15 +35,15 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  google_maps_flutter: ^2.6.1
   firebase_core: ^3.3.0
   firebase_auth: ^5.1.0
-  font_awesome_flutter: ^10.5.0
   intl_phone_field: ^3.2.0
   pin_code_fields: ^8.0.1
   shared_preferences: ^2.5.3
   http: ^1.5.0
   hive_flutter: ^1.1.0
+  google_fonts: ^6.3.2
+  flutter_svg: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -74,12 +74,12 @@ flutter:
       - assets/images/left logo.jpg
       - assets/images/profile.jpg
       - assets/images/google.png
-      - assets/images/no interview.jpg
+      - assets/images/Microsoft.png
       - assets/images/Ellipse.jpg
       - assets/images/Ellipse 1.jpg
       - assets/images/Claudia.jpg
       - assets/images/Claudia 2.jpg
-      - assets/images/Relaxed .jpg
+      - assets/images/Relax.png
       - assets/images/Ellipse 2.jpg
       - assets/images/Ellipse 3.jpg
       - assets/images/Ellipse 4.jpg
@@ -93,12 +93,9 @@ flutter:
       - assets/images/CC.png
       - assets/images/Menu 6.png
       - assets/images/Menu 7.png
-      - assets/images/xt.png
       - assets/images/Menu 8.png
       - assets/images/Menu 9.png
       - assets/images/Menu 10.png
-      - assets/images/Rectangle.png
-      - assets/images/Relaxed .jpg
       - assets/images/Menu 11.png
       - assets/images/Menu 12.png
       - assets/images/Menu 13.png
@@ -106,8 +103,37 @@ flutter:
       - assets/images/Menu 15.png
       - assets/images/Menu 16.png
       - assets/images/Maps.jpg
-      - assets/images/P Logo.png
       - assets/images/News.png
+      - assets/images/Gift.png
+      - assets/images/market.png
+      - assets/images/health.png
+      - assets/images/investing.png
+      - assets/images/more.png
+      - assets/images/vector.png
+      - assets/images/pie chart.png
+      - assets/images/facebook.png
+      - assets/images/Twitter.png
+      - assets/images/Dribbble.png
+      - assets/images/no interview.png
+      - assets/images/Rectangle 1.png
+      - assets/images/Rectangle 2.png
+      - assets/images/Rectangle 3.png
+      - assets/images/SE.png
+      - assets/images/statistics.png
+      - assets/images/graph.png
+      - assets/images/Group 1.png
+      - assets/images/rec.png
+      - assets/images/rocket.png
+      - assets/images/bin.png
+      - assets/images/News 2.png
+      - assets/images/no interview.png
+      - assets/images/Insta.png
+      - assets/images/plane.png
+      - assets/images/rec 2.png
+      - assets/images/P Logo.png
+      - assets/images/rec 3.png
+      - assets/images/Amazon.png
+      - assets/images/apple.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -124,8 +150,8 @@ flutter:
   fonts:
     - family: DMSans
       fonts:
+        - asset: assets/fonts/DMSans_18pt-Light.ttf
 
-        - asset: assets/fonts/DMSans ExtraBold.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

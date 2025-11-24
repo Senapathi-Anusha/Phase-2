@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
       title: 'Manage Subscription',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.deepOrange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -99,7 +100,7 @@ class ManageSubscriptionPage extends StatelessWidget {
                 const SizedBox(width: 4),
                 const Text(
                   'monthly',
-                  style: TextStyle(color: Colors.black54),
+                  style: TextStyle(color: Color(0xFF3A3939)),
                 ),
                 const Spacer(),
                 Container(
@@ -119,7 +120,7 @@ class ManageSubscriptionPage extends StatelessWidget {
             const SizedBox(height: 12),
             const Text(
               'Lorem Ipsum is simply dummy text of the printing and typesetting industry. '
-                  'Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s.',
+                  'Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s.'',when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
               style: TextStyle(color: Colors.black87),
             ),
             const SizedBox(height: 4),
@@ -141,22 +142,25 @@ class ManageSubscriptionPage extends StatelessWidget {
               children: const [
                 Text(
                   'Subscription plan',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.w900),
                 ),
                 Text(
                   'Change',
                   style: TextStyle(
-                      color: Colors.deepOrange, fontWeight: FontWeight.w500),
+                      color: Colors.deepOrange,),
                 ),
               ],
             ),
-            const Divider(height: 20, thickness: 1),
+            const Divider(height: 20, thickness: 1, color: Colors.orange,),
 
             _buildRow('Monthly Price', '€15'),
+            SizedBox(height: 12),
             _buildRow('Next Billing Date', '08 Sep 2025'),
+            SizedBox(height: 12),
             _buildRow('Last Payment', '08 Aug 2025'),
+            SizedBox(height: 12),
             const SizedBox(height: 8),
-            const Divider(height: 20, thickness: 1),
+            const Divider(height: 20, thickness: 1, color: Colors.orange,),
 
             const Center(
               child: Text(
@@ -179,21 +183,21 @@ class ManageSubscriptionPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    onPressed: () => _onRenew(context),
+                    onPressed: () {},
                     child: const Text(
                       'RENEW',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(fontWeight: FontWeight.w700,color: Colors.white),
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 20),
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       side: const BorderSide(color: Colors.deepOrange),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     onPressed: () => _onCancel(context),
@@ -201,7 +205,7 @@ class ManageSubscriptionPage extends StatelessWidget {
                       'CANCEL',
                       style: TextStyle(
                         color: Colors.deepOrange,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),

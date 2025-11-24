@@ -13,7 +13,9 @@ class CompanyDetailsApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Company Details',
-      theme: ThemeData(primarySwatch: Colors.deepOrange),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+          primarySwatch: Colors.deepOrange),
       home: const CompanyDetailsPage(),
     );
   }

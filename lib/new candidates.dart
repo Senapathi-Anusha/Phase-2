@@ -10,6 +10,9 @@ class NewCandidatesApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: NewCandidatesPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }
@@ -81,7 +84,7 @@ class NewCandidatesPage extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () {},
                 icon: Icon(Icons.filter_list),
-                label: Text("Filter"),
+                label: Text("Filter",style: TextStyle(color: Colors.black),),
               ),
             ),
             SizedBox(height: 8),
@@ -113,7 +116,7 @@ class NewCandidatesPage extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {},
-                        child: Text("View"),
+                        child: Text("View",style: TextStyle(color: Colors.black),),
                       ),
                     ),
                   );
@@ -137,11 +140,11 @@ class NewCandidatesPage extends StatelessWidget {
             label: '',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 12.png", height: 72),
+            icon: Image.asset("assets/images/Menu 15.png", height: 72),
             label: '',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 13.png", height: 72),
+            icon: Image.asset("assets/images/Menu 14.png", height: 72),
             label: '',
           ),
           BottomNavigationBarItem(

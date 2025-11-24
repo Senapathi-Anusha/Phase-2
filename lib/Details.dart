@@ -1,190 +1,222 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(AboutCompanyPage());
+  runApp(const MyApp());
 }
 
-class AboutCompanyPage extends StatelessWidget {
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AboutCompanyScreen(),
+      title: 'Company Profile',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        fontFamily: 'DMSans',
+      ),
+      home: const CompanyProfileScreen(),
     );
   }
 }
 
-class AboutCompanyScreen extends StatelessWidget {
+class CompanyProfileScreen extends StatelessWidget {
+  const CompanyProfileScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          // Top Section (Brown Header)
-          Container(
-            height: 200,
-            decoration: BoxDecoration(
-              color: Colors.brown[900],
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
+      backgroundColor: const Color(0xFF3D3935),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Top Bar
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Colors.black),
+                    onPressed: () {},
+                  ),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.notifications,
+                            color: Colors.black),
+                        onPressed: () {},
+                      ),
+                      const SizedBox(width: 8),
+                      const CircleAvatar(
+                        radius: 18,
+                        backgroundImage: NetworkImage(
+                          "assets/images/profile.jpg"),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Icon(Icons.arrow_back, color: Colors.white),
-                    Text(
-                      ' ',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    Row(
-                      children: [
-                        Icon(Icons.notifications_none, color: Colors.white),
-                        SizedBox(width: 10),
-                        CircleAvatar(
-                          radius: 16,
-                          backgroundImage: AssetImage('assets/images/profile.png'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Bottom White Section with Info
-          Expanded(
-            child: SingleChildScrollView(
+            // Content Card
+            Expanded(
               child: Container(
-                transform: Matrix4.translationValues(0, -20, 0),
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(24),
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      'About Company',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black87,
-                        height: 1.5,
-                      ),
-                    ),
-                    SizedBox(height: 20),
-
-                    // Website
-                    Text('Website',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text(
-                      'https://www.google.com',
-                      style: TextStyle(color: Colors.orange),
-                    ),
-                    SizedBox(height: 20),
-
-                    // Industry
-                    Text('Industry',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text('IT Service & Consulting'),
-                    SizedBox(height: 20),
-
-                    // Employee Size
-                    Text('Employee size',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text('132,121 Employees'),
-                    SizedBox(height: 20),
-
-                    // Head Office
-                    Text('Head office',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text('Mountain View, California, Amerika Serikat'),
-                    SizedBox(height: 20),
-
-                    // Type
-                    Text('Type', style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text('Multinational company'),
-                    SizedBox(height: 20),
-
-                    // Since
-                    Text('Since', style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text('1998'),
-                    SizedBox(height: 20),
-
-                    // Specialization
-                    Text('Specialization',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                    SizedBox(height: 5),
-                    Text(
-                        'Search technology, Web computing, Software and Online advertising'),
-                    SizedBox(height: 40),
-
-                    // Apply Now Button
-                    Center(
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.deepOrange,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 100, vertical: 21),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Handle Bar
+                      Center(
+                        child: Container(
+                          margin: const EdgeInsets.only(top: 12, bottom: 24),
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            borderRadius: BorderRadius.circular(2),
                           ),
                         ),
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text("Application Submitted!"),
+                      ),
+                      // Content
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'About Company',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
                             ),
-                          );
-                        },
-                        child: Text(
-                          'APPLY NOW',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16),
+                            const SizedBox(height: 16),
+                            const Text(
+                              'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.5,
+                                color: Colors.black87,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            const Text(
+                              'Website',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'https://www.google.com',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Color(0xFFFF9228),
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Industry',
+                              'IT Service & Consulting',
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Employee size',
+                              '132,121 Employees',
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Head office',
+                              'Mountain View, California, Amerika Serikat',
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Type',
+                              'Multinational company',
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Since',
+                              '1998',
+                            ),
+                            const SizedBox(height: 20),
+                            _buildInfoItem(
+                              'Specialization',
+                              'Search technology, Web computing, Software and Online advertising',
+                            ),
+                            const SizedBox(height: 32),
+                            // Apply Button
+                            SizedBox(
+                              width: double.infinity,
+                              height: 50,
+                              child: ElevatedButton(
+                                onPressed: () {},
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.deepOrange,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  elevation: 0,
+                                ),
+                                child: const Text(
+                                  'APPLY NOW',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    letterSpacing: 0.5,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                          ],
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _buildInfoItem(String title, String content) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          content,
+          style: const TextStyle(
+            fontSize: 13,
+            height: 1.5,
+            color: Color(0xFF524B6B),
+          ),
+        ),
+      ],
     );
   }
 }

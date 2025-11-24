@@ -10,6 +10,9 @@ class DeleteAccountApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: DeleteAccountScreen(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }
@@ -27,25 +30,25 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Column(
           children: [
             CircleAvatar(
-              backgroundColor: Colors.red.shade100,
+              backgroundImage: AssetImage("assets/images/bin.png"),
               radius: 30,
-              child: Icon(Icons.delete, color: Colors.red, size: 30),
             ),
             const SizedBox(height: 12),
             const Text(
               "Are You Sure?",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
             ),
             const SizedBox(height: 4),
             const Text(
               "You want to delete your account permanently.",
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
+              style: TextStyle(color: Color(0xFF545454),fontSize: 16),
             ),
+
           ],
         ),
         actionsAlignment: MainAxisAlignment.spaceEvenly,
@@ -56,9 +59,9 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               Navigator.pop(context);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
+              side: const BorderSide(color: Color(0xFF545454)),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(6),
               ),
             ),
             child: const Text("Delete"),
@@ -66,9 +69,9 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           OutlinedButton(
             onPressed: () => Navigator.pop(context),
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Colors.grey),
+              side: const BorderSide(color: Color(0xFF545454)),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(6),
               ),
             ),
             child: const Text("Keep Account"),
@@ -122,10 +125,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               child: ElevatedButton(
                 onPressed: _showDeleteConfirmationDialog,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: Colors.deepOrange,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
                 child: const Text(

@@ -1,261 +1,266 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: DashboardPage(),
+  ));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Job Dashboard',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        scaffoldBackgroundColor: const Color(0xFFFFF5F0),
-      ),
-      home: const DashboardScreen(),
-    );
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+
+    // Example actions for navigation
+    switch (index) {
+      case 0:
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text("Home Clicked")));
+        break;
+      case 1:
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text("Search Clicked")));
+        break;
+      case 2:
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text("Messages Clicked")));
+        break;
+      case 3:
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text("Profile Clicked")));
+        break;
+    }
   }
-}
-class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({Key? key}) : super(key: key);
-
-  @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
-}
-
-class _DashboardScreenState extends State<DashboardScreen> {
-  int selectedTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back),
-                      onPressed: () {},
-                    ),
-                    Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.notifications_outlined),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(width: 8),
-                        CircleAvatar(
-                          radius: 20,
-                          backgroundColor: Colors.grey.shade300,
-                          child: const Icon(Icons.person, color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-
-                // Dashboard Title and Date
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Dashboard',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.orange.shade200),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        children: const [
-                          Icon(Icons.calendar_today, size: 16),
-                          SizedBox(width: 8),
-                          Text('Oct 19 - Nov 19'),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-
-                // Action Cards
-                _buildActionCard(
-                  icon: Icons.people_outline,
-                  title: '76 New Candidates to review',
-                  onTap: () {},
-                ),
-                const SizedBox(height: 12),
-                _buildActionCard(
-                  icon: Icons.calendar_today_outlined,
-                  title: 'Interview Schedule',
-                  onTap: () {},
-                ),
-                const SizedBox(height: 12),
-                _buildActionCard(
-                  icon: Icons.chat_bubble_outline,
-                  title: '28 messages received',
-                  onTap: () {},
-                ),
-                const SizedBox(height: 32),
-
-                // Job Statistics
-                const Text(
-                  'Job Statistics',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Tabs
-                Row(
-                  children: [
-                    _buildTab('Overview', 0),
-                    const SizedBox(width: 8),
-                    _buildTab('View', 1),
-                    const SizedBox(width: 8),
-                    _buildTab('Applied', 2),
-                  ],
-                ),
-                const SizedBox(height: 20),
-
-                // Statistics Cards
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildStatCard(
-                        title: 'Job view',
-                        value: '2,342',
-                        percentage: '+6.4%',
-                        isPositive: true,
-                        icon: Icons.trending_up,
-                        color: Colors.orange,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _buildStatCard(
-                        title: 'Job Applied',
-                        value: '654',
-                        percentage: '-0.5%',
-                        isPositive: false,
-                        icon: Icons.pie_chart,
-                        color: Colors.blue,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 32),
-
-                // Applicant Status
-                const Text(
-                  'Applicant Status',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // Gauge Chart
-                Center(
-                  child: SizedBox(
-                    height: 120,
-                    child: CustomPaint(
-                      size: const Size(200, 120),
-                      painter: GaugePainter(),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                // Legend
-                _buildLegendItem('Full Time', Colors.yellow.shade700, 63),
-                const SizedBox(height: 12),
-                _buildLegendItem('Part Time', Colors.blue, 25),
-                const SizedBox(height: 12),
-                _buildLegendItem('Remote', Colors.teal, 12),
-              ],
-            ),
+      backgroundColor: const Color(0xFFFFF8F3),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text("Dashboard",
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        actions: const [
+          Icon(Icons.notifications_none, color: Colors.black),
+          SizedBox(width: 12),
+          CircleAvatar(
+            backgroundImage: AssetImage("assets/images/Ellipse 1.jpg"),
+            radius: 16,
           ),
-        ),
+          SizedBox(width: 12),
+        ],
       ),
-    );
-  }
 
-  Widget _buildActionCard({
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
+      // ✅ Main Body
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 28),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+            Align(
+              alignment: Alignment.centerRight,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
+                ),
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Date Filter Clicked')));
+                },
+                icon: const Icon(Icons.calendar_month, color: Colors.black),
+                label: const Text(
+                  "Oct 19 - Nov 19",
+                  style: TextStyle(color: Colors.black),
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right),
+
+            const SizedBox(height: 20),
+
+            _buildListCard(context, "76 New Candidates to review", Icons.group),
+            _buildListCard(context, "Interview Schedule", Icons.calendar_today),
+            _buildListCard(context, "28 messages received", Icons.message),
+
+            const SizedBox(height: 25),
+
+            const Text("Job Statistics",
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.black)),
+
+            const SizedBox(height: 10),
+
+            Row(
+              children: [
+                _buildTabButton(context, "Overview", true),
+                _buildTabButton(context, "View", false),
+                _buildTabButton(context, "Applied", false),
+              ],
+            ),
+            const SizedBox(height: 15),
+
+            // ✅ Job Statistics Cards with Images
+            Row(
+              children: [
+                Expanded(
+                  child: _buildStatCard(
+                    title: 'Job view',
+                    value: '2,342',
+                    change: '+6.4%',
+                    isPositive: true,
+                    imageAsset: 'assets/images/statistics.png',
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Job View Clicked')));
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _buildStatCard(
+                    title: 'Job Applied',
+                    value: '654',
+                    change: '-0.5%',
+                    isPositive: false,
+                    imageAsset: 'assets/images/graph.png',
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Job Applied Clicked')));
+                    },
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 25),
+
+            const Text("Applicant Status",
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.black)),
+
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                children: [
+                  Image.asset(
+                    "assets/images/Group 1.png", // replace with your actual image file name
+                    height: 110,
+                    width: 110,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 8),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: const [
+                      _StatusItem(color: Colors.orange, label: 'Full Time', value: '63'),
+                      _StatusItem(color: Colors.blue, label: 'Part Time', value: '25'),
+                      _StatusItem(color: Colors.green, label: 'Remote', value: '12'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
+        ),
+      ),
+
+      // ✅ Bottom Navigation Bar
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        selectedItemColor: Colors.deepOrange,
+        unselectedItemColor: Colors.grey,
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        items: [
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 1.png", height: 75),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 11.png", height: 75),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 15.png", height: 75),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 14.png", height: 75),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset("assets/images/Menu 5.png", height: 75),
+            label: '',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildListCard(BuildContext context, String text, IconData icon) {
+    return GestureDetector(
+      onTap: () {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$text Clicked')));
+      },
+      child: Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        child: ListTile(
+          leading: Icon(icon, color: Colors.deepOrange),
+          title: Text(text, style: const TextStyle(fontFamily: 'DMSans')),
+          trailing: const Icon(Icons.arrow_forward_ios, size: 16),
         ),
       ),
     );
   }
 
-  Widget _buildTab(String title, int index) {
-    final isSelected = selectedTabIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedTabIndex = index;
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.orange.shade100 : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+  Widget _buildTabButton(BuildContext context, String text, bool isActive) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8.0),
+      child: OutlinedButton(
+        onPressed: () {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('$text Tab Clicked')));
+        },
+        style: OutlinedButton.styleFrom(
+          backgroundColor: isActive ? Colors.orange[100] : Colors.white,
+          side: BorderSide(color: isActive ? Colors.orange : Colors.grey),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         ),
-        child: Text(
-          title,
-          style: TextStyle(
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
+        child: Text(text,
+            style: TextStyle(
+                color: isActive ? Colors.deepOrange : Colors.black54,
+                fontWeight: FontWeight.bold)),
       ),
     );
   }
@@ -263,182 +268,63 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildStatCard({
     required String title,
     required String value,
-    required String percentage,
+    required String change,
     required bool isPositive,
-    required IconData icon,
-    required Color color,
+    required String imageAsset,
+    required VoidCallback onPressed,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Icon(icon, color: color, size: 36),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'This week',
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: isPositive ? Colors.green : Colors.red.shade100,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              percentage,
-              style: TextStyle(
-                fontSize: 12,
-                color: isPositive ? Colors.white : Colors.red,
-                fontWeight: FontWeight.w600,
+    return GestureDetector(
+      onTap: onPressed,
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Image.asset(imageAsset, height: 40),
+              const SizedBox(height: 8),
+              Text(title,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 16)),
+              const SizedBox(height: 6),
+              Text(value,
+                  style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text("This week", style: TextStyle(color: Colors.grey[600])),
+              const SizedBox(height: 6),
+              Text(
+                change,
+                style: TextStyle(
+                    color: isPositive ? Colors.green : Colors.red,
+                    fontWeight: FontWeight.bold),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
-    );
-  }
-
-  Widget _buildLegendItem(String title, Color color, int value) {
-    return Row(
-      children: [
-        Container(
-          width: 12,
-          height: 12,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            title,
-            style: const TextStyle(fontSize: 16),
-          ),
-        ),
-        Text(
-          value.toString(),
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
     );
   }
 }
 
-class GaugePainter extends CustomPainter {
+class _StatusItem extends StatelessWidget {
+  final Color color;
+  final String label;
+  final String value;
+  const _StatusItem(
+      {required this.color, required this.label, required this.value});
+
   @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height);
-    final radius = size.width / 2.5;
-    final strokeWidth = 20.0;
-
-    // Background arc
-    final bgPaint = Paint()
-      ..color = Colors.grey.shade200
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      3.14,
-      3.14,
-      false,
-      bgPaint,
-    );
-
-    // Yellow section
-    final yellowPaint = Paint()
-      ..color = Colors.yellow.shade700
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      3.14,
-      1.26,
-      false,
-      yellowPaint,
-    );
-
-    // Blue section
-    final bluePaint = Paint()
-      ..color = Colors.blue
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      4.4,
-      0.785,
-      false,
-      bluePaint,
-    );
-
-    // Teal section
-    final tealPaint = Paint()
-      ..color = Colors.teal
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      5.185,
-      0.955,
-      false,
-      tealPaint,
-    );
-
-    // Center text
-    final textPainter = TextPainter(
-      text: const TextSpan(
-        text: '60',
-        style: TextStyle(
-          fontSize: 48,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    textPainter.layout();
-    textPainter.paint(
-      canvas,
-      Offset(center.dx - textPainter.width / 2, center.dy - textPainter.height - 10),
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        CircleAvatar(radius: 5, backgroundColor: color),
+        const SizedBox(width: 4),
+        Text(label),
+        const SizedBox(width: 4),
+        Text(value,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+      ],
     );
   }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

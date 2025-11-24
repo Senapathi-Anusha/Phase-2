@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Notification Preference',
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.deepOrange,
       ),
       home: const NotificationPreferencePage(),
@@ -151,7 +152,8 @@ class _NotificationPreferencePageState
               icon: Icons.email_outlined,
               title: 'Email Notification',
               description:
-              'Receive job updates, alerts, and messages via email.',
+              'Receive job updates, alerts, and '
+                  'messages via email.',
             ),
             const SizedBox(height: 24),
             _buildNotificationType(
@@ -191,7 +193,7 @@ class _NotificationPreferencePageState
                     onPressed: _savePreferences,
                     child: const Text(
                       'SAVE',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),
                     ),
                   ),
                 ),
@@ -235,7 +237,7 @@ class _NotificationPreferencePageState
             label: '',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 3.png", height: 72),
+            icon: Image.asset("assets/images/Menu 7.png", height: 72),
             label: '',
           ),
           BottomNavigationBarItem(
@@ -243,7 +245,7 @@ class _NotificationPreferencePageState
             label: '',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 5.png", height: 72),
+            icon: Image.asset("assets/images/Menu 10.png", height: 72),
             label: '',
           ),
         ],

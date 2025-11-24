@@ -12,6 +12,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: const PaymentPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      )
     );
   }
 }
@@ -127,6 +130,7 @@ class _PaymentPageState extends State<PaymentPage> {
                           controller: expiryController,
                           keyboardType: TextInputType.datetime,
                           decoration: _inputDecoration("MM/YY"),
+
                         ),
                       ],
                     ),

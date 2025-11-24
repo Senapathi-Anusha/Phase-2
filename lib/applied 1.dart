@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/Save.dart';
 
 void main() {
   runApp(const AppliedJobsApp());
@@ -13,6 +14,7 @@ class AppliedJobsApp extends StatelessWidget {
       title: 'Applied Jobs',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.orange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -40,8 +42,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       "date": "25th June",
       "statusColor": Colors.blue,
       "fontFamily": 'dm Sans',
-      "logo":
-      "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
+      "logo":"assets/images/Google.png",
     },
     {
       "title": "Frontend Developer",
@@ -49,8 +50,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       "status": "Sent",
       "date": "2nd Aug",
       "statusColor": Colors.orange,
-      "logo":
-      "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg"
+      "logo":"assets/images/Microsoft.png",
     },
     {
       "title": "Product Designer",
@@ -58,8 +58,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       "status": "Failed",
       "date": "Save Today",
       "statusColor": Colors.red,
-      "logo":
-      "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+      "logo":"assets/images/Google.png",
     },
     {
       "title": "Clinical Research Associate",
@@ -67,8 +66,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
       "status": "Draft",
       "date": "Save Today",
       "statusColor": Colors.grey,
-      "logo":
-      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Apollo_Hospitals_Logo.svg"
+      "logo":"assets/images/Google.png",
     },
   ];
 
@@ -110,7 +108,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
         title: const Text("Applied Jobs",
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
         actions: const [
-          Icon(Icons.notifications_none, color: Colors.black),
+          Icon(Icons.notifications, color: Colors.black),
           SizedBox(width: 12),
           CircleAvatar(
             backgroundImage: NetworkImage("assets/images/profile.jpg"),
@@ -123,6 +121,15 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
           labelColor: Colors.orange,
           unselectedLabelColor: Colors.grey,
           indicatorColor: Colors.deepOrange,
+          onTap: (index) {
+            if (index == 0){
+              _tabController.animateTo(1);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SavedJobsApp()),
+              );
+              }
+            },
           tabs: const [
             Tab(text: 'Save'),
             Tab(text: 'Applied'),
@@ -224,10 +231,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => _onBookmark(job['title']),
-                    icon: const Icon(Icons.bookmark_border, color: Colors.black),
-                  ),
+
                 ],
               ),
               const SizedBox(height: 10),
@@ -236,7 +240,7 @@ class _AppliedJobsPageState extends State<AppliedJobsPage>
                 child: ElevatedButton(
                   onPressed: () => _onEditResume(job['title']),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
+                    backgroundColor: Colors.deepOrange,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10)),
                   ),

@@ -11,6 +11,9 @@ class CompanyDetailsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Company Details',
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
       debugShowCheckedModeBanner: false,
       home: const CompanyDetailsScreen(),
     );
@@ -282,3 +285,4 @@ class _CompanyDetailsScreenState extends State<CompanyDetailsScreen> {
     );
   }
 }
+

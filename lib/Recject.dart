@@ -1,206 +1,342 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const JobApp());
+  runApp(const JobCardApp());
 }
 
-class JobApp extends StatelessWidget {
-  const JobApp({super.key});
+class JobCardApp extends StatelessWidget {
+  const JobCardApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: JobDetailPage(),
+      home: JobCardPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans'
+      ),
     );
   }
 }
 
-class JobDetailPage extends StatelessWidget {
-  const JobDetailPage({super.key});
+class JobCardPage extends StatelessWidget {
+  const JobCardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.grey,
-        items: [
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 6.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 2.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 7.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 4.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 5.png", height: 72),
-            label: '',
-          ),
-        ],
+      appBar: AppBar(
+        backgroundColor: Colors.white,
       ),
 
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 🔝 Top Row (Back + Notification + Profile)
-              Row(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 40),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Icon(Icons.arrow_back, color: Colors.black),
+                    InkWell(
+                      onTap: (){
+                        Navigator.pop(context);
+                      },
+                  child: const Icon(Icons.arrow_back, size: 26),
+                    ),
+
+
+
+
                   Row(
-                    children: const [
-                      Icon(Icons.notifications_none, color: Colors.black),
-                      SizedBox(width: 10),
+                    children: [
+                      const Icon(Icons.notifications, size: 26),
+                      const SizedBox(width: 12),
                       CircleAvatar(
-                        backgroundColor: Colors.grey,
-                        radius: 16,
+                        radius: 18,
+                        backgroundImage:
+                        AssetImage("assets/images/profile.jpg"),
                       ),
                     ],
-                  ),
+                  )
                 ],
               ),
-              const SizedBox(height: 20),
+            ),
 
-              // 🔍 Search Bar
-              TextField(
+            const SizedBox(height: 25),
+
+            //-------------------- SEARCH BAR ----------------------
+            Container(
+              margin: const EdgeInsets.only(left:15,right:15,bottom: 30,top: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              height: 45,
+              decoration: BoxDecoration(
+                color: const Color(0xfff8f2e9),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: TextField(
                 decoration: InputDecoration(
                   hintText: "Search",
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                  fillColor: Colors.orange.shade50,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none,
-                  ),
+                  hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
+                  prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                  border: InputBorder.none,
                 ),
+                onChanged: (value) {
+                  print("Searching: $value"); // Add your search logic
+                },
               ),
-              const SizedBox(height: 20),
+            ),
 
-              // 🎨 Middle Card Section (No image)
-              Expanded(
-                child: Center(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFB993D6), Color(0xFF8CA6DB)],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
+
+            //-------------------- JOB CARD ----------------------
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              height: 430,
+              decoration: BoxDecoration(
+                color: const Color(0xfff3edf7),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Stack(
+                children: [
+                  // Wavy background
+                  Positioned.fill(
+                    child: Image.asset(
+                      "assets/images/rec 2.png",
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 20,
+                    right: 20,
+                    child: CircleAvatar(
+                      radius: 15,
+                      backgroundColor: Colors.redAccent,
+                      child: IconButton(
+                        icon: const Icon(Icons.favorite,
+                            color: Colors.white, size: 15),
+                        onPressed: () {
+                          print("Added to favorites");
+                        },
                       ),
                     ),
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
+                  ),
+
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Image.asset(
+                        "assets/images/P Logo.png",
+                        height: 150,
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 160,
+                    left: 20,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffffe5c2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        "20,May2024",
+                        style: TextStyle(
+                          color: Colors.black87,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 200,
+                    left: 20,
+                    child: const Text(
+                      "Senior UI/UX\nDesigner",
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 220,
+                    right: 20,
+                    child: const Text(
+                      "Google",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+
+                  // Job tags
+                  Positioned(
+                    top: 280,
+                    left: 20,
+                    child: Row(
+                      children: [
+                        _buildTag("Part time"),
+                        const SizedBox(width: 10),
+                        _buildSelectedTag("Full time"),
+                        const SizedBox(width: 10),
+                        _buildTag("Fresher"),
+                      ],
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 330,
+                    left: 20,
+                    child: _buildTag("Remote"),
+                  ),
+
+                  Positioned(
+                    bottom: 30,
+                    left: 0,
+                    right: 350,
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // 🏷️ Job Details
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: Colors.orange.shade100,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Text("20, May 2024"),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          "Senior UI/UX Designer",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const Text(
-                          "Google",
-                          style: TextStyle(color: Colors.white70, fontSize: 16),
-                        ),
-                        const SizedBox(height: 15),
-
-                        // 🧩 Tags
-                        Wrap(
-                          spacing: 8,
-                          children: [
-                            _buildTag("Part time"),
-                            _buildTag("Full time", selected: true),
-                            _buildTag("Fresher"),
-                            _buildTag("Remote"),
-                          ],
-                        ),
-                        const SizedBox(height: 30),
-
-                        // ✅❌ Action Buttons
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text("Rejected")),
-                                );
-                              },
-                              child: const CircleAvatar(
-                                radius: 28,
-                                backgroundColor: Colors.redAccent,
-                                child: Icon(Icons.close, color: Colors.white, size: 28),
+                          children: List.generate(
+                            4,
+                                (index) => Container(
+                              margin:
+                              const EdgeInsets.symmetric(horizontal: 4),
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: index == 0
+                                    ? Colors.white
+                                    : Colors.white54,
+                                shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 40),
-                            GestureDetector(
-                              onTap: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text("Accepted")),
-                                );
-                              },
-                              child: const CircleAvatar(
-                                radius: 28,
-                                backgroundColor: Colors.green,
-                                child: Icon(Icons.check, color: Colors.white, size: 28),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ],
                     ),
                   ),
-                ),
+
+                  // ACTION BUTTONS
+                  Positioned(
+                    bottom: 10,
+                    left: 300,
+                    child: CircleAvatar(
+                      radius: 28,
+                      backgroundColor: Colors.red,
+                      child: IconButton(
+                        icon: const Icon(Icons.close,
+                            color: Colors.white, size: 28),
+                        onPressed: () {
+                          print("Rejected");
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+
+                  Positioned(
+                    bottom: 10,
+                    right: 20,
+                    child: CircleAvatar(
+                      radius: 28,
+                      backgroundColor: Colors.white,
+                      child: IconButton(
+                        icon: const Icon(Icons.check,
+                            color: Colors.green, size: 30),
+                        onPressed: () {
+                          print("Accepted");
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
+
+      //-------------------- BOTTOM NAV BAR ----------------------
+      bottomNavigationBar: Container(
+        height: 70,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: Offset(0, -2),
+            )
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _navImageButton("assets/images/Menu 6.png", "Home"),
+            _navImageButton("assets/images/Menu 2.png", "Search"),
+            _navImageButton("assets/images/Menu 7.png", "Jobs"),
+            _navImageButton("assets/images/Menu 4.png", "Post"),
+            _navImageButton("assets/images/Menu 5.png", "Profile"),
+          ],
+        ),
+      )
+      );
+  }
+
+  Widget _buildTag(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border.all(color: Color(0xFFFFDEC8)),
+        borderRadius: BorderRadius.circular(30),
+        color: Colors.white.withOpacity(0.2),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(color: Colors.white),
       ),
     );
   }
 
-  static Widget _buildTag(String label, {bool selected = false}) {
+  Widget _buildSelectedTag(String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: selected ? Colors.orange.shade200 : Colors.white24,
+        color: const Color(0xffffe5c2),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white38),
       ),
       child: Text(
-        label,
-        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+        text,
+        style: const TextStyle(color: Colors.black),
+      ),
+    );
+  }
+
+  Widget _navImageButton(String asset, String label) {
+    return InkWell(
+      onTap: () {
+        print("$label clicked");
+      },
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(asset,height:65)
+        ],
       ),
     );
   }
 }
-
-
-

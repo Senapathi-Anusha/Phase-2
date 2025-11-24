@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/Dash%20Board.dart';
 
 void main() {
   runApp(const JobPostApp());
@@ -13,6 +14,7 @@ class JobPostApp extends StatelessWidget {
       title: 'Post Job UI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.orange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -146,11 +148,38 @@ class _PostJobPageState extends State<PostJobPage> {
         selectedItemColor: Colors.orange,
         unselectedItemColor: Colors.deepOrange,
         type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Home Clicked')));
+              break;
+            case 1:
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Jobs Clicked')));
+              break;
+            case 2:
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Newsletter Clicked')));
+              break;
+            case 3:
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Add Clicked')));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => DashboardPage()));
+              break;
+            case 4:
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Profile Clicked')));
+              break;
+          }
+        },
         items: [
           BottomNavigationBarItem(
             icon: Image.asset("assets/images/Menu 1.png", height: 72),
             label: '',
           ),
+
           BottomNavigationBarItem(
             icon: Image.asset("assets/images/Menu 11.png", height: 72),
             label: '',
@@ -163,6 +192,7 @@ class _PostJobPageState extends State<PostJobPage> {
             icon: Image.asset("assets/images/Menu 13.png", height: 72),
             label: '',
           ),
+
           BottomNavigationBarItem(
             icon: Image.asset("assets/images/Menu 5.png", height: 72),
             label: '',

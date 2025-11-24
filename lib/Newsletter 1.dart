@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/Explore.dart';
+import 'package:myappnew/Get%20Premium.dart';
 
 void main() {
   runApp(const NewsletterDetailApp());
@@ -11,6 +13,9 @@ class NewsletterDetailApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Newsletter Detail',
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
       debugShowCheckedModeBanner: false,
       home: const NewsletterDetailPage(),
     );
@@ -64,15 +69,15 @@ class NewsletterDetailPage extends StatelessWidget {
                 hintText: 'Search',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: Color(0xFFFFF3E0),
                 contentPadding: const EdgeInsets.all(10),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.orange),
+                  borderSide: const BorderSide(color: Color(0xFFFFF3E0)),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.orange),
+                  borderSide: const BorderSide(color: Color(0xFFFFF3E0)),
                 ),
               ),
             ),
@@ -80,47 +85,33 @@ class NewsletterDetailPage extends StatelessWidget {
 
             const Text(
               "Newsletter Preview",
-              style: TextStyle(fontFamily:'dm Sans.ttf',fontWeight: FontWeight.bold, fontSize: 16),
+              style: TextStyle(fontFamily:'DMSans',fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 10),
 
             // Newsletter Image Card
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Stack(
-                children: [
-                  Image.network(
-                    'https://images.pexels.com/photos/1181355/pexels-photo-1181355.jpeg',
-                    height: 180,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                  Positioned(
-                    bottom: 12,
-                    left: 12,
-                    right: 12,
-                    child: Text(
-                      "Top 5 Resume Mistakes That Are Costing You Job Interviews",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontFamily: 'dmSans.ttf',
-                        fontWeight: FontWeight.bold,
-                        shadows: [Shadow(blurRadius: 3, color: Colors.black)],
-                      ),
+              borderRadius: BorderRadius.circular(20),
+              child: Center(
+                child: Stack(
+                  children: [
+                    Image.network(
+                      "assets/images/News.png",
+                      height: 270,
+                      width: 270,
+                      fit: BoxFit.cover,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 10),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: const [
                 Text(
                   "Nisha Kapoor • 2 hours ago",
-                  style: TextStyle(color: Colors.grey, fontFamily:'dm Sans.ttf',fontSize: 12),
+                  style: TextStyle(color: Colors.grey, fontFamily:'DMSans',fontSize: 12),
                 ),
                 Row(
                   children: [
@@ -128,7 +119,7 @@ class NewsletterDetailPage extends StatelessWidget {
                         color: Colors.grey),
                     SizedBox(width: 4),
                     Text("204",
-                        style: TextStyle(color: Colors.grey, fontFamily:'dm Sans.ttf',fontSize: 12)),
+                        style: TextStyle(color: Colors.grey, fontFamily:'DMSans',fontSize: 12)),
                   ],
                 ),
               ],
@@ -140,7 +131,7 @@ class NewsletterDetailPage extends StatelessWidget {
               "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
               style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontFamily:'dm Sans.ttf',
+                  fontFamily:'DMSans',
                   fontSize: 15,
                   height: 1.4,
                   color: Colors.black),
@@ -148,7 +139,7 @@ class NewsletterDetailPage extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
               "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-              style: TextStyle(color: Colors.black87, fontFamily:'dm Sans.ttf',height: 1.5),
+              style: TextStyle(color: Colors.black87, fontFamily:'DMSans',height: 1.5),
             ),
             const SizedBox(height: 10),
             const Text(
@@ -156,13 +147,13 @@ class NewsletterDetailPage extends StatelessWidget {
                   "as opposed to using 'Content here, content here', making it look like readable English. "
                   "Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, "
                   "and a search for 'lorem ipsum' will uncover many web sites still in their infancy.",
-              style: TextStyle(color: Colors.black87,fontFamily:'dm Sans.ttf', height: 1.5),
+              style: TextStyle(color: Colors.black87,fontFamily:'DMSans', height: 1.5),
             ),
             const SizedBox(height: 10),
             const Text(
               "Various versions have evolved over the years, sometimes by accident, "
                   "sometimes on purpose (injected humour and the like).",
-              style: TextStyle(color: Colors.black87, fontFamily:'dm Sans.ttf',height: 1.5),
+              style: TextStyle(color: Colors.black87, fontFamily:'DMSans',height: 1.5),
             ),
             const SizedBox(height: 30),
 
@@ -170,7 +161,7 @@ class NewsletterDetailPage extends StatelessWidget {
             Center(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: Colors.deepOrange,
                   padding:
                   const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
                   shape: RoundedRectangleBorder(
@@ -178,16 +169,15 @@ class NewsletterDetailPage extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text(
-                            'You have subscribed to the newsletter!')),
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const GetPremiumPage()),
                   );
                 },
                 child: const Text(
                   "SUBSCRIBE TO NEWSLETTER",
                   style: TextStyle(
-                      color: Colors.white, fontFamily:'dm Sans.ttf',fontWeight: FontWeight.bold),
+                      color: Colors.white, fontFamily:'DMSans',fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -212,6 +202,10 @@ class NewsletterDetailPage extends StatelessWidget {
             case 1:
               ScaffoldMessenger.of(context)
                   .showSnackBar(const SnackBar(content: Text('Jobs Clicked')));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => JobFinderApp()),
+              );
               break;
             case 2:
               ScaffoldMessenger.of(context)

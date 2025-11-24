@@ -11,182 +11,200 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Job Notifications',
+      title: 'Notifications Page',
       theme: ThemeData(
-        primarySwatch: Colors.orange,
-        scaffoldBackgroundColor: Colors.white,
+        fontFamily: 'DMSans',
       ),
-      home: const NotificationScreen(),
+      home: const NotificationsPage(),
     );
   }
 }
 
-class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({super.key});
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Notifications',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+          ),
         ),
         actions: [
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('All notifications marked as read')),
+              );
+            },
             child: const Text(
               'Read all',
-              style: TextStyle(color: Colors.deepOrange),
+              style: TextStyle(color: Colors.orange, fontSize: 16),
             ),
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: const [
-          NotificationCard(
-            logo: Icons.g_mobiledata,
-            company: 'Google inc',
+        children: [
+          _buildNotificationCard(
+            context,
+            imagePath: "assets/images/Google.png",
             title: 'Application sent',
-            message:
+            subtitle:
             'Applications for Google inc have entered for company review',
+
             buttonText: 'Application details',
             time: '25 min',
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Viewing Application details')),
+              );
+            },
           ),
-          NotificationCard(
-            logo: Icons.sports_basketball,
-            company: 'Dribbble',
+          const SizedBox(height: 16),
+          _buildNotificationCard(
+            context,
+            imagePath: "assets/images/Dribbble.png",
             title: 'Your job notification',
-            message:
+            subtitle:
             'Brandon, there are 10+ new jobs for UI/UX Designer in Germany',
+            trailing: Icon(Icons.more_vert),
             buttonText: 'See new job',
             time: '1 Hour',
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Viewing new job')),
+              );
+            },
           ),
-          NotificationCard(
-            logo: Icons.alternate_email,
-            company: 'Twitter inc',
-            title: 'Twitter inc is looking for a UI/UX Designer.',
-            message:
-            'Check out this and 9 other job recommendations',
+          const SizedBox(height: 16),
+          _buildNotificationCard(
+            context,
+            imagePath: "assets/images/Twitter.png",
+            title: 'Twitter inc',
+            subtitle:
+            'is looking for a UI/UX Designer. Check out this and 9 other job recommendations',
             buttonText: 'See job',
             time: '6 Hours',
+            trailing: Icon(Icons.more_vert),
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Viewing Twitter job')),
+              );
+            },
           ),
-          NotificationCard(
-            logo: Icons.facebook,
-            company: 'Facebook',
-            title: 'Facebook jobs',
-            message:
+          const SizedBox(height: 16),
+          _buildNotificationCard(
+            context,
+            imagePath: "assets/images/facebook.png",
+            title: 'Facebook',
+            subtitle:
             'Check out 5 jobs similar to the one you saw recently: UI/UX Designer on Facebook',
             buttonText: 'See job',
             time: '1 Day',
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Viewing Facebook jobs')),
+              );
+            },
           ),
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Colors.deepOrange,
-        unselectedItemColor: Colors.deepOrange,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        items: [
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 1.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 2.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 7.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 4.png", height: 72),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Image.asset("assets/images/Menu 10.png", height: 72),
-            label: '',
-          ),
-        ],
-      ),
-    );
-  }
+        bottomNavigationBar: BottomNavigationBar(
+          selectedItemColor: Colors.deepOrange,
+          unselectedItemColor: Colors.deepOrange,
+          showSelectedLabels: false,
+          showUnselectedLabels: false,
+          items: [
+            BottomNavigationBarItem(
+              icon: Image.asset("assets/images/Menu 1.png", height: 72),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset("assets/images/Menu 2.png", height: 72),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset("assets/images/Menu 7.png", height: 72),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset("assets/images/Menu 4.png", height: 72),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset("assets/images/Menu 10.png", height: 72),
+              label: '',
+            ),
+          ],
+        ),
+      );
 }
 
-class NotificationCard extends StatelessWidget {
-  final IconData logo;
-  final String title;
-  final String message;
-  final String buttonText;
-  final String time;
-  final String company;
 
-  const NotificationCard({
-    super.key,
-    required this.logo,
-    required this.title,
-    required this.message,
-    required this.buttonText,
-    required this.time,
-    required this.company,
-  });
 
-  @override
-  Widget build(BuildContext context) {
+Widget _buildNotificationCard(
+      BuildContext context, {
+        required String imagePath,
+        required String title,
+        required String subtitle,
+        required String buttonText,
+        required String time,
+        required VoidCallback onPressed,
+        Widget? trailing,
+      }) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBF8),
-        borderRadius: BorderRadius.circular(16),
+        color: Colors.orange.shade50,
+        borderRadius: BorderRadius.circular(20),
       ),
+      padding: const EdgeInsets.all(16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CircleAvatar(
-            backgroundColor: Colors.white,
-            radius: 22,
-            child: Icon(logo, color: Colors.deepOrange, size: 28),
-          ),
+          Image.asset(imagePath, width: 40, height: 40, fit: BoxFit.cover),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 16),
-                ),
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 16)),
                 const SizedBox(height: 4),
                 Text(
-                  message,
-                  style: const TextStyle(color: Colors.black87),
+                  subtitle,
+                  style: const TextStyle(color: Colors.black87, fontSize: 14),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 OutlinedButton(
+                  onPressed: onPressed,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Colors.black26),
+                    side: const BorderSide(color: Colors.black54),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
-                  onPressed: () {},
-                  child: Text(
-                    buttonText,
-                    style: const TextStyle(color: Colors.black),
-                  ),
+                  child: Text(buttonText,
+                      style: const TextStyle(color: Colors.black)),
                 ),
               ],
             ),
           ),
+          const SizedBox(width: 8),
           Text(
             time,
             style: const TextStyle(color: Colors.grey, fontSize: 12),
@@ -196,3 +214,7 @@ class NotificationCard extends StatelessWidget {
     );
   }
 }
+
+
+
+

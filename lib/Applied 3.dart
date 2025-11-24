@@ -1,248 +1,242 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(RegisterApp());
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: RegisterPage(),
+  ));
 }
 
-class RegisterApp extends StatelessWidget {
+class RegisterPage extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: RegisterScreen(),
-    );
-  }
+  _RegisterPageState createState() => _RegisterPageState();
 }
 
-class RegisterScreen extends StatefulWidget {
-  @override
-  _RegisterScreenState createState() => _RegisterScreenState();
-}
-
-class _RegisterScreenState extends State<RegisterScreen> {
-  bool _obscurePassword = true;
-  bool _obscureConfirmPassword = true;
-  bool _agreeToTerms = false;
-
-  final _formKey = GlobalKey<FormState>();
+class _RegisterPageState extends State<RegisterPage> {
+  bool _passwordVisible = false;
+  bool _confirmPasswordVisible = false;
+  bool _acceptTerms = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 60),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Text(
+                "Register",
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            SizedBox(height: 40),
+
+            // FIRST NAME & LAST NAME
+            Row(
               children: [
-                const Center(
-                  child: Text(
-                    "Register",
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                /// First and Last Name
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("First Name"),
+                      SizedBox(height: 8),
+                      TextField(
                         decoration: InputDecoration(
-                          labelText: "First Name",
                           hintText: "John",
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.orange.shade200),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.deepOrange),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.orange),
+                            borderSide: BorderSide(color: Colors.deepOrange),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
+                    ],
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Last Name"),
+                      SizedBox(height: 8),
+                      TextField(
                         decoration: InputDecoration(
-                          labelText: "Last Name",
                           hintText: "Doe",
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.orange.shade200),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.deepOrange),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.orange),
+                            borderSide: BorderSide(color: Colors.deepOrange),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-
-                /// Email Field
-                TextFormField(
-                  decoration: InputDecoration(
-                    labelText: "E-mail",
-                    hintText: "Enter your email",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange.shade200),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange),
-                    ),
-                  ),
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                const SizedBox(height: 20),
-
-                /// Password Field
-                TextFormField(
-                  obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    labelText: "Password",
-                    hintText: "********",
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _obscurePassword = !_obscurePassword;
-                        });
-                      },
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange.shade200),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange),
-                    ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                const Text(
-                  "must contain 8 char.",
-                  style: TextStyle(color: Colors.grey, fontSize: 12),
-                ),
-                const SizedBox(height: 20),
+              ],
+            ),
 
-                /// Confirm Password Field
-                TextFormField(
-                  obscureText: _obscureConfirmPassword,
-                  decoration: InputDecoration(
-                    labelText: "Confirm Password",
-                    hintText: "********",
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _obscureConfirmPassword = !_obscureConfirmPassword;
-                        });
-                      },
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange.shade200),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.orange),
-                    ),
+            SizedBox(height: 20),
+
+            // EMAIL
+            Text("E-mail"),
+            SizedBox(height: 8),
+            TextField(
+              decoration: InputDecoration(
+                hintText: "Enter your email",
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            // PASSWORD
+            Text("Password"),
+            SizedBox(height: 8),
+            TextField(
+              obscureText: !_passwordVisible,
+              decoration: InputDecoration(
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _passwordVisible
+                        ? Icons.visibility
+                        : Icons.visibility_off,
                   ),
+                  onPressed: () {
+                    setState(() {
+                      _passwordVisible = !_passwordVisible;
+                    });
+                  },
                 ),
-                const SizedBox(height: 16),
-
-                /// Terms and Conditions
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Checkbox(
-                      value: _agreeToTerms,
-                      activeColor: Colors.orange,
-                      onChanged: (value) {
-                        setState(() {
-                          _agreeToTerms = value!;
-                        });
-                      },
-                    ),
-                    Expanded(
-                      child: Wrap(
-                        children: [
-                          const Text("By continuing, you agree to our "),
-                          GestureDetector(
-                            onTap: () {}, // Add Terms link
-                            child: const Text(
-                              "Terms of Service",
-                              style: TextStyle(
-                                  color: Colors.blue, fontWeight: FontWeight.w500),
-                            ),
-                          ),
-                          const Text(" and "),
-                          GestureDetector(
-                            onTap: () {}, // Add Privacy link
-                            child: const Text(
-                              "Privacy Policy.",
-                              style: TextStyle(
-                                  color: Colors.blue, fontWeight: FontWeight.w500),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                const SizedBox(height: 20),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
 
-                /// Create Account Button
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: _agreeToTerms
-                        ? () {
-                      // TODO: Handle registration
-                    }
-                        : null,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      disabledBackgroundColor: Colors.orange.shade200,
-                    ),
-                    child: const Text(
-                      "Create Account",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+            SizedBox(height: 5),
+            Text(
+              "must contain 8 char.",
+              style: TextStyle(color: Colors.blue, fontSize: 12),
+            ),
+
+            SizedBox(height: 20),
+
+            // CONFIRM PASSWORD
+            Text("Confirm Password"),
+            SizedBox(height: 8),
+            TextField(
+              obscureText: !_confirmPasswordVisible,
+              decoration: InputDecoration(
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _confirmPasswordVisible
+                        ? Icons.visibility
+                        : Icons.visibility_off,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _confirmPasswordVisible = !_confirmPasswordVisible;
+                    });
+                  },
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.deepOrange),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            // TERMS & CONDITIONS
+            Row(
+              children: [
+                Checkbox(
+                  value: _acceptTerms,
+                  activeColor: Colors.deepOrange,
+                  onChanged: (val) {
+                    setState(() {
+                      _acceptTerms = val ?? false;
+                    });
+                  },
+                ),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      text: "By continuing, you agree to our ",
+                      children: [
+                        TextSpan(
+                          text: "Terms of Service",
+                          style: TextStyle(color: Colors.blue),
+                        ),
+                        TextSpan(text: " and "),
+                        TextSpan(
+                          text: "Privacy Policy",
+                          style: TextStyle(color: Colors.blue),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ],
             ),
-          ),
+
+            SizedBox(height: 30),
+
+            // BUTTON
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.deepOrange,
+                  shape: StadiumBorder(),
+                ),
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Account Created Successfully!")),
+                  );
+                },
+                child: Text(
+                  "Create Account",
+                  style: TextStyle(fontSize: 18, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+

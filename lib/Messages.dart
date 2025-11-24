@@ -13,6 +13,7 @@ class ChatApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: const ChatScreen(),
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primaryColor: const Color(0xFFFF5722),
         scaffoldBackgroundColor: Colors.white,
       ),

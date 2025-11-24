@@ -3,7 +3,7 @@ import 'package:myappnew/Notification%20Preference.dart';
 import 'package:myappnew/manage%20subscription.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProfileSettingPage());
 }
 
 class MyApp extends StatelessWidget {
@@ -15,6 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Profile Settings',
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.deepOrange,
       ),
       home: const ProfileSettingPage(),
@@ -123,7 +124,7 @@ class ProfileSettingPage extends StatelessWidget {
                         'Orlando Diggs',
                         style: TextStyle(
                           color: Colors.deepOrange,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                           fontSize: 18,
                         ),
                       ),
@@ -137,32 +138,68 @@ class ProfileSettingPage extends StatelessWidget {
             const SizedBox(height: 30),
 
             // Options List
-            ListTile(
-              leading: const Icon(Icons.wallet),
-              title: const Text(
-                'Manage Subscriptions',
-                style: TextStyle(color: Colors.deepOrange),
+      ListView.separated(
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        itemCount: 4,
+        separatorBuilder: (context, index) => Divider(),
+        itemBuilder: (context, index) {
+          final items = [
+            {
+              "icon": Icons.account_balance_wallet_outlined,
+              "text": "Manage Subscriptions",
+              "color": Colors.deepOrange,
+              "action": () => _manageSubscriptions(context),
+            },
+            {
+              "icon": Icons.description_outlined,
+              "text": "Update CV",
+              "color": Colors.black,
+              "action": () => _updateCV(context),
+            },
+            {
+              "icon": Icons.notifications_none,
+              "text": "Notification Preferences",
+              "color": Colors.black,
+              "action": () => _notificationPreferences(context),
+            },
+            {
+              "icon": Icons.delete_outline,
+              "text": "Delete Account",
+              "color": Colors.black,
+              "action": () => _deleteAccount(context),
+            },
+          ];
+
+          return InkWell(
+            onTap: items[index]["action"] as void Function(),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+              child: Row(
+                children: [
+                  Icon(
+                    items[index]["icon"] as IconData,
+                    color: Colors.black,
+                  ),
+                  SizedBox(width: 12),
+                  Text(
+                    items[index]["text"] as String,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: items[index]["color"] as Color,
+                    ),
+                  ),
+                ],
               ),
-              onTap: () => _manageSubscriptions(context),
             ),
-            ListTile(
-              leading: const Icon(Icons.description_outlined),
-              title: const Text('Update CV'),
-              onTap: () => _updateCV(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.notifications_none),
-              title: const Text('Notification Preferences'),
-              onTap: () => _notificationPreferences(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete_outline),
-              title: const Text('Delete Account'),
-              onTap: () => _deleteAccount(context),
-            ),
-          ],
-        ),
+          );
+        },
+      )
+        ]
+      )
       ),
+
 
       // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(

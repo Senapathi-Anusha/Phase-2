@@ -10,6 +10,9 @@ class RegisterApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: RegisterScreen(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }

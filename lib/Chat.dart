@@ -11,7 +11,8 @@ class ChatApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Messages',
       theme: ThemeData(
-          fontFamily: 'Poppins',
+          fontFamily: 'DMSans',
+
         primarySwatch: Colors.orange,
       ),
       home: MessagesPage(),

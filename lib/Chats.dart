@@ -12,6 +12,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: const ChatsScreen(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }

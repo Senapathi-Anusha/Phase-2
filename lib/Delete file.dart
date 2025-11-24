@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Delete Account',
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.orange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -54,7 +55,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         ),
         title: const Text(
           'Delete Account',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900),
         ),
       ),
       body: Padding(

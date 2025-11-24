@@ -40,7 +40,7 @@ class SplashPage extends StatelessWidget {
               child: Center(
                 // Replace with your asset image or Lottie animation
                 child: Image.asset(
-                  "assets/images/Relaxed .jpg",
+                  "assets/images/Relax.png",
                   height: 220,
                 ),
               ),

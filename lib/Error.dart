@@ -12,6 +12,9 @@ class PaymentApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: const PaymentPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }
@@ -46,7 +49,7 @@ class _PaymentPageState extends State<PaymentPage> {
         title: const Text("Payment",
             style: TextStyle(
                 color: Colors.black,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w900,
                 fontSize: 20)),
         centerTitle: false,
         actions: const [

@@ -1,113 +1,177 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/applied%201.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const SavedJobsApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+class SavedJobsApp extends StatelessWidget {
+  const SavedJobsApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Saved Jobs',
       debugShowCheckedModeBanner: false,
-      home: const AppliedJobsScreen(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+        primarySwatch: Colors.orange,
+        scaffoldBackgroundColor: Colors.white,
+      ),
+      home: const SavedJobsPage(),
     );
   }
 }
 
-class AppliedJobsScreen extends StatefulWidget {
-  const AppliedJobsScreen({Key? key}) : super(key: key);
+class SavedJobsPage extends StatefulWidget {
+  const SavedJobsPage({super.key});
 
   @override
-  State<AppliedJobsScreen> createState() => _AppliedJobsScreenState();
+  State<SavedJobsPage> createState() => _SavedJobsPageState();
 }
 
-class _AppliedJobsScreenState extends State<AppliedJobsScreen> {
-  String selectedTab = 'Save';
+class _SavedJobsPageState extends State<SavedJobsPage>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  final List<Map<String, dynamic>> _savedJobs = [
+    {
+      "title": "UI/UX Designer",
+      "company": "Google",
+      "location": "Remote",
+      "date": "Save Today",
+      "logo": "assets/images/Google.png",
+    },
+    {
+      "title": "Frontend Developer",
+      "company": "Microsoft",
+      "location": "Remote",
+      "date": "Save Today",
+      "logo": "assets/images/Microsoft.png",
+    },
+    {
+      "title": "Product Designer",
+      "company": "Amazon",
+      "location": "Remote",
+      "date": "Save Today",
+      "logo": "assets/images/Google.png",
+    },
+    {
+      "title": "Clinical Research Associate",
+      "company": "Apollo",
+      "location": "Remote",
+      "date": "Save Today",
+      "logo": "assets/images/Google.png",
+    },
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+  }
+
+  void _onApplyNow(String title) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Applied for $title successfully!")),
+    );
+  }
+
+  void _onBookmarkTap(String title) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("$title removed from saved jobs")),
+    );
+  }
+
+  void _onNavItemTap(int index) {
+    const pages = ["Home", "Search", "Applied Jobs", "Add Job", "Profile"];
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("${pages[index]} tapped")),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
+        backgroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          'Applied Jobs',
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          "Applied Jobs",
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_outlined, color: Colors.black),
-            onPressed: () {},
+        actions: const [
+          Icon(Icons.notifications, color: Colors.black),
+          SizedBox(width: 10),
+          CircleAvatar(
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
+            radius: 16,
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: CircleAvatar(
-              radius: 18,
-              backgroundColor: Colors.grey[300],
-              child: const Icon(Icons.person, color: Colors.white),
-            ),
-          ),
+          SizedBox(width: 10),
         ],
       ),
       body: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: Row(
-              children: [
-                _buildTab('Save'),
-                _buildTab('Applied'),
-                _buildTab('Interview'),
-              ],
-            ),
+          // Tab Bar
+          TabBar(
+            controller: _tabController,
+            labelColor: Colors.orange,
+            unselectedLabelColor: Colors.grey,
+            indicatorColor: Colors.deepOrange,
+            indicatorWeight: 2.5,
+            labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+            onTap: (index) {
+              if (index == 0){
+                _tabController.animateTo(1);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AppliedJobsApp()),
+                );
+              }
+            },
+            tabs: const [
+              Tab(text: "Save"),
+              Tab(text: "Applied"),
+              Tab(text: "Interview"),
+            ],
           ),
+          const SizedBox(height: 10),
+
+          // Tab Bar View
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
+            child: TabBarView(
+              controller: _tabController,
               children: [
-                _buildJobCard(
-                  'UI/UX Designer',
-                  'Google',
-                  Colors.blue,
-                  'G',
+                // Saved Jobs
+                ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _savedJobs.length,
+                  itemBuilder: (context, index) {
+                    final job = _savedJobs[index];
+                    return _buildJobCard(job);
+                  },
                 ),
-                const SizedBox(height: 16),
-                _buildJobCard(
-                  'Frontend Developer',
-                  'Microsoft',
-                  Colors.orange,
-                  'M',
-                ),
-                const SizedBox(height: 16),
-                _buildJobCard(
-                  'Product Designer',
-                  'Amazon',
-                  Colors.blue,
-                  'G',
-                ),
-                const SizedBox(height: 16),
-                _buildJobCard(
-                  'Clinical Research Associate',
-                  'Apollo',
-                  Colors.blue,
-                  'G',
-                ),
+
+                // Applied Jobs (placeholder)
+                const Center(
+                    child: Text("No applied jobs yet",
+                        style: TextStyle(color: Colors.grey))),
+
+                // Interview (placeholder)
+                const Center(
+                    child: Text("No interviews yet",
+                        style: TextStyle(color: Colors.grey))),
               ],
             ),
           ),
         ],
       ),
+
+      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.deepOrange,
@@ -139,128 +203,78 @@ class _AppliedJobsScreenState extends State<AppliedJobsScreen> {
     );
   }
 
-  Widget _buildTab(String title) {
-    final isSelected = selectedTab == title;
-    return Expanded(
-      child: InkWell(
-        onTap: () => setState(() => selectedTab = title),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: isSelected ? Colors.deepOrange : Colors.transparent,
-                width: 2,
-              ),
-            ),
-          ),
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: isSelected ? Colors.deepOrange : Colors.grey[600],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildJobCard(String title, String company, Color color, String initial) {
+  // Job Card UI
+  Widget _buildJobCard(Map<String, dynamic> job) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: const Color(0xFFFFF8F3),
+        borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 10,
+            color: Colors.orange.withOpacity(0.1),
+            blurRadius: 4,
             offset: const Offset(0, 2),
           ),
         ],
       ),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Text(
-                    initial,
-                    style: TextStyle(
-                      color: color,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
+              // Company Logo
+              Image.asset(job["logo"], width: 35, height: 35),
+
+              const SizedBox(width: 10),
+
+              // Job Info
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      company,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
-                    ),
+                    Text(job["title"],
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 15)),
+                    Text(job["company"],
+                        style: const TextStyle(
+                            color: Colors.black87, fontSize: 13)),
+                    Text(job["location"],
+                        style: const TextStyle(
+                            color: Colors.grey, fontSize: 12)),
+                    Text(job["date"],
+                        style: const TextStyle(
+                            color: Colors.grey, fontSize: 12)),
                   ],
                 ),
               ),
+
+              // Bookmark Icon
               IconButton(
-                icon: const Icon(Icons.bookmark),
-                onPressed: () {},
+                icon: const Icon(Icons.bookmark, color: Colors.black),
+                onPressed: () => _onBookmarkTap(job["title"]),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            'Remote',
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-          ),
-          Text(
-            'Save Today',
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-          ),
-          const SizedBox(height: 12),
+
+          const SizedBox(height: 10),
+
+          // Apply Button
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () => _onApplyNow(job["title"]),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepOrange,
-                padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                    borderRadius: BorderRadius.circular(10)),
+                padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               child: const Text(
-                'APPLY NOW',
+                "APPLY NOW",
                 style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+                    color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -269,3 +283,8 @@ class _AppliedJobsScreenState extends State<AppliedJobsScreen> {
     );
   }
 }
+
+
+
+
+

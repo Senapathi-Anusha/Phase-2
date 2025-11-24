@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myappnew/Payment%20modul.dart';
 
 void main() {
   runApp(const GetPremiumApp());
@@ -13,6 +14,9 @@ class GetPremiumApp extends StatelessWidget {
       title: 'Get Premium',
       debugShowCheckedModeBanner: false,
       home: const GetPremiumPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }
@@ -34,7 +38,7 @@ class GetPremiumPage extends StatelessWidget {
               Align(
                 alignment: Alignment.topLeft,
                 child: IconButton(
-                  icon: const Icon(Icons.close, color: Colors.orange),
+                  icon: const Icon(Icons.close, color: Colors.deepOrange),
                   onPressed: () {
                     Navigator.pop(context);
                   },
@@ -47,20 +51,20 @@ class GetPremiumPage extends StatelessWidget {
                 "Get Premium",
                 style: TextStyle(
                     fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.orange),
+                    fontWeight: FontWeight.w900,
+                    color: Colors.deepOrange),
               ),
               const SizedBox(height: 10),
               const Text(
                 "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black87, fontSize: 14, height: 1.5),
+                style: TextStyle(color: Color(0xFF666666), fontSize: 14, height: 1.5),
               ),
               const SizedBox(height: 30),
 
               // Illustration
               Image.network(
-                'https://cdn-icons-png.flaticon.com/512/8291/8291533.png',
+                "assets/images/Gift.png",
                 height: 150,
               ),
               const SizedBox(height: 30),
@@ -74,7 +78,7 @@ class GetPremiumPage extends StatelessWidget {
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.orange),
+                    border: Border.all(color: Colors.deepOrange),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   padding:
@@ -89,13 +93,13 @@ class GetPremiumPage extends StatelessWidget {
                             "Starter",
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black,
+                                color: Colors.deepOrange,
                                 fontSize: 16),
                           ),
                           SizedBox(height: 4),
                           Text(
                             "First 3 days free - Then €15/Month",
-                            style: TextStyle(color: Colors.grey, fontSize: 13),
+                            style: TextStyle(color: Colors.orange, fontSize: 13),
                           ),
                         ],
                       ),
@@ -109,7 +113,7 @@ class GetPremiumPage extends StatelessWidget {
                         child: const Text(
                           "Best Value",
                           style: TextStyle(
-                              color: Colors.orange,
+                              color: Colors.deepOrange,
                               fontSize: 12,
                               fontWeight: FontWeight.bold),
                         ),
@@ -141,13 +145,13 @@ class GetPremiumPage extends StatelessWidget {
                         "Business",
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: Colors.orange,
+                            color: Colors.deepOrange,
                             fontSize: 16),
                       ),
                       SizedBox(height: 4),
                       Text(
                         "First 7 days free - Then €80/Month",
-                        style: TextStyle(color: Colors.grey, fontSize: 13),
+                        style: TextStyle(color: Colors.orange, fontSize: 13),
                       ),
                     ],
                   ),
@@ -158,10 +162,10 @@ class GetPremiumPage extends StatelessWidget {
               // Start Free Trial Button
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: Colors.deepOrange,
                   minimumSize: const Size(double.infinity, 50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 onPressed: () {
@@ -180,6 +184,7 @@ class GetPremiumPage extends StatelessWidget {
                       letterSpacing: 0.5),
                 ),
               ),
+              
               const SizedBox(height: 20),
 
               // Terms and Policy Text

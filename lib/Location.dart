@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MaterialApp(
+  runApp( MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      fontFamily: 'DMSans',
+    ),
     home: LocationPage(),
-  ));
+    )
+  );
 }
 
 class LocationPage extends StatelessWidget {
@@ -46,7 +50,7 @@ class LocationPage extends StatelessWidget {
               ),
               child: TextField(
                 decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.search, color: Colors.grey[600], size: 22),
+                  prefixIcon: Icon(Icons.search, color: Color(0xFF928787), size: 22),
                   hintText: 'Enter location',
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -62,7 +66,7 @@ class LocationPage extends StatelessWidget {
                 border: Border.all(color: Colors.orangeAccent.withOpacity(0.5)),
               ),
               child: ListTile(
-                leading: const Icon(Icons.location_on_outlined, color: Colors.deepOrangeAccent),
+                leading: const Icon(Icons.location_on_outlined, color: Color(0xFF928787)),
                 title: const Text('Current Location'),
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -122,7 +126,7 @@ class LocationPage extends StatelessWidget {
   static Widget _buildLocationTile(String title, String subtitle) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.location_searching, color: Colors.black54, size: 22),
+      leading: const Icon(Icons.search, color: Colors.black, size: 22),
       title: Text(
         title,
         style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),

@@ -10,6 +10,9 @@ class NewCandidatesApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: NewCandidatesPage(),
+      theme: ThemeData(
+        fontFamily: 'DMSans',
+      ),
     );
   }
 }
@@ -87,7 +90,7 @@ class _NewCandidatesPageState extends State<NewCandidatesPage> {
                 PopupMenuButton<String>(
                   offset: Offset(0, 40),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   onSelected: (value) {
                     setState(() {
@@ -120,7 +123,7 @@ class _NewCandidatesPageState extends State<NewCandidatesPage> {
                   child: OutlinedButton.icon(
                     onPressed: null,
                     icon: Icon(Icons.filter_list),
-                    label: Text("Filter"),
+                    label: Text("Filter",style: TextStyle(color: Colors.black),),
                   ),
                 ),
               ],
@@ -154,7 +157,7 @@ class _NewCandidatesPageState extends State<NewCandidatesPage> {
                           ),
                         ),
                         onPressed: () {},
-                        child: Text("View"),
+                        child: Text("View",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                       ),
                     ),
                   );

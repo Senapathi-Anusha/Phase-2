@@ -13,6 +13,7 @@ class JobFinderApp extends StatelessWidget {
       title: 'Job Finder',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'DMSans',
         primarySwatch: Colors.orange,
         scaffoldBackgroundColor: Colors.white,
       ),
@@ -74,14 +75,13 @@ class HomePage extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () => _openNotifications(context),
-            icon: const Icon(Icons.notifications_none, color: Colors.black),
+            icon: const Icon(Icons.notifications, color: Colors.black),
           ),
-          const Padding(
-            padding: EdgeInsets.only(right: 12.0),
-            child: CircleAvatar(
-              backgroundImage: AssetImage("assets/images/profile.jpg"),
-            ),
+          const CircleAvatar(
+            backgroundImage: NetworkImage("assets/images/profile.jpg"),
+            radius: 16,
           ),
+          const SizedBox(width: 12),
         ],
       ),
       body: SingleChildScrollView(
@@ -93,7 +93,7 @@ class HomePage extends StatelessWidget {
             TextField(
               decoration: InputDecoration(
                 hintText: 'Search',
-                prefixIcon: const Icon(Icons.search, color: Colors.orange),
+                prefixIcon: const Icon(Icons.search, color: Colors.black),
                 focusedBorder: OutlineInputBorder(
                   borderSide: const BorderSide(color: Colors.orange),
                   borderRadius: BorderRadius.circular(12),
@@ -110,7 +110,7 @@ class HomePage extends StatelessWidget {
             TextField(
               decoration: InputDecoration(
                 hintText: 'Search Country',
-                prefixIcon: const Icon(Icons.location_on_outlined, color: Colors.orange),
+                prefixIcon: const Icon(Icons.location_on, color: Colors.black),
                 focusedBorder: OutlineInputBorder(
                   borderSide: const BorderSide(color: Colors.orange),
                   borderRadius: BorderRadius.circular(12),
@@ -134,31 +134,86 @@ class HomePage extends StatelessWidget {
               mainAxisSpacing: 12,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                CategoryCard(color: Colors.blue[100]!, icon: Icons.computer, title: "Technology & IT", onTap: () => _onCategorySelected("Technology & IT", context)),
-                CategoryCard(color: Colors.purple[100]!, icon: Icons.design_services, title: "Design & Creative", onTap: () => _onCategorySelected("Design & Creative", context)),
-                CategoryCard(color: Colors.green[100]!, icon: Icons.campaign, title: "Marketing & Sales", onTap: () => _onCategorySelected("Marketing & Sales", context)),
-                CategoryCard(color: Colors.yellow[100]!, icon: Icons.business_center, title: "Business & Finance", onTap: () => _onCategorySelected("Business & Finance", context)),
-                CategoryCard(color: Colors.pink[100]!, icon: Icons.medical_services, title: "Healthcare & Medicine", onTap: () => _onCategorySelected("Healthcare & Medicine", context)),
-                CategoryCard(color: Colors.grey[300]!, icon: Icons.more_horiz, title: "See More", onTap: () => _onCategorySelected("See More", context)),
+                CategoryCard(
+                  color: const Color(0xFFB9E2F3),
+                  title: "Technology & IT",
+                  imageWidget: const CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.white,
+                    backgroundImage: AssetImage("assets/images/pie chart.png"),
+                  ),
+                  onTap: () => _onCategorySelected("Technology & IT", context),
+                ),
+                CategoryCard(
+                  color: const Color(0xFFE1D3FE),
+                  title: "Design & Creative",
+                  imageWidget: const CircleAvatar(
+                    backgroundColor: Colors.white,
+                    backgroundImage: AssetImage("assets/images/vector.png"),
+                  ),
+                  onTap: () => _onCategorySelected("Design & Creative", context),
+                ),
+                CategoryCard(
+                  color: const Color(0xFFCCF0C0),
+                  title: "Marketing & Sales",
+                  imageWidget: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    backgroundImage: AssetImage("assets/images/market.png",)
+                  ),
+                  onTap: () => _onCategorySelected("Marketing & Sales", context),
+                ),
+                CategoryCard(
+                  color: const Color(0xFFFEEAA5),
+                  title: "Business & Finance",
+                  imageWidget: CircleAvatar(
+                   backgroundColor: Colors.white,
+                   backgroundImage: AssetImage("assets/images/investing.png"),
+                ),
+                  onTap: () => _onCategorySelected("Business & Finance", context),
+                ),
+                CategoryCard(
+                  color: const Color(0xFFFFCFD5),
+                  title: "Healthcare & Medicine",
+                  imageWidget: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    backgroundImage: AssetImage("assets/images/health.png"),
+                  ),
+                  onTap: () => _onCategorySelected("Healthcare & Medicine", context),
+                ),
+                CategoryCard(
+                  color: const Color(0xFFF0F0F0),
+                  title: "See More",
+                  imageWidget: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    backgroundImage: AssetImage("assets/images/more.png",),
+                  ),
+                  onTap: () => _onCategorySelected("See More", context),
+                ),
               ],
             ),
 
-            const SizedBox(height: 25),
 
-            const Text("Popular Categories", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-            const SizedBox(height: 10),
+            const SizedBox(height: 24),
 
-            Wrap(
-              spacing: 10,
-              children: const [
-                Chip(label: Text("Operations")),
-                Chip(label: Text("UI/UX Design")),
-                Chip(label: Text("Cybersecurity")),
-                Chip(label: Text("Operations")),
-              ],
+            const Text("Popular Categories", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+            const SizedBox(height: 16),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: const [
+                  Chip(label: Text("Operations")),
+                  SizedBox(width: 8),
+                  Chip(label: Text("UI/UX Design")),
+                  SizedBox(width: 8),
+                  Chip(label: Text("Cybersecurity")),
+                  SizedBox(width: 8),
+                  Chip(label: Text("Operations")),
+                ],
+              ),
             ),
 
-            const SizedBox(height: 25),
+
+            const SizedBox(height: 24),
 
             // Recent Job List
             Row(
@@ -167,7 +222,7 @@ class HomePage extends StatelessWidget {
                 const Text("Recent Job List", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 GestureDetector(
                   onTap: () => _viewAllJobs(context),
-                  child: const Text("See All", style: TextStyle(color: Colors.orange)),
+                  child: const Text("See All", style: TextStyle(color: Colors.deepOrange)),
                 ),
               ],
             ),
@@ -190,7 +245,13 @@ class HomePage extends StatelessWidget {
                         color: Colors.orange,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.work_outline, color: Colors.white),
+                      child: Image.asset(
+                        'assets/images/SE.png', // 🔹 replace with your actual image path
+                        height: 50,                    // adjust the size as needed
+                        width: 50,
+                                   // optional: applies tint like the icon color
+                      ),
+
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -226,8 +287,12 @@ class HomePage extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.deepOrange,
-        onTap: (index) => _onNavItemTap(index, context),
+        unselectedItemColor: Colors.grey,
+        currentIndex: 0,
+        onTap: (index) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('Tab $index clicked')));
+        },
         items: [
           BottomNavigationBarItem(
             icon: Image.asset("assets/images/Menu 1.png", height: 72),
@@ -257,15 +322,15 @@ class HomePage extends StatelessWidget {
 
 class CategoryCard extends StatelessWidget {
   final Color color;
-  final IconData icon;
   final String title;
+  final Widget imageWidget;
   final VoidCallback onTap;
 
   const CategoryCard({
     super.key,
     required this.color,
-    required this.icon,
     required this.title,
+    required this.imageWidget,
     required this.onTap,
   });
 
@@ -282,7 +347,6 @@ class CategoryCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.black, size: 28),
             const SizedBox(height: 10),
             Text(
               title,
@@ -315,3 +379,6 @@ class JobTag extends StatelessWidget {
     );
   }
 }
+
+
+

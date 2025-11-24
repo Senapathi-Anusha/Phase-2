@@ -2,9 +2,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MaterialApp(
+  runApp( MaterialApp(
     debugShowCheckedModeBanner: false,
     home: UploadPage(),
+    theme: ThemeData(
+      fontFamily: 'DMSans',
+    ),
   ));
 }
 
@@ -31,7 +34,7 @@ class UploadPage extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             Navigator.pop(context); // ✅ Go back to previous page
           },
@@ -74,13 +77,14 @@ class UploadPage extends StatelessWidget {
                     text: TextSpan(
                       text: 'Drag & drop files or ',
                       style: const TextStyle(
-                          color: Colors.black87, fontSize: 16),
+                          color: Colors.black87, fontSize: 16, fontFamily: 'DMSans'),
                       children: [
                         TextSpan(
                           text: 'Browse',
                           style: const TextStyle(
                             color: Colors.deepOrangeAccent,
                             fontWeight: FontWeight.bold,
+                            fontFamily: 'DMSans',
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () => _browseFiles(context),
